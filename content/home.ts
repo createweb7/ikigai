@@ -1,158 +1,96 @@
-// Copy for the homepage sections. Sources:
-//   FAQ brief  = docs/IKIGAI_Website_Update_FAQs_and_Claude_Prompt.docx (sections 1–5, 7)
-//   Founder    = docs/IKIGAI_Founder_and_Lead_Trainer_Profile_Suresh_Ramakrishnan.docx
-//   Design     = docs/IKIGAI_One_Page_Website.pdf (approved wording)
+// Homepage copy. Source: final brief §3 (homepage copy) and Part 3 (existing-site elements to keep).
 import { photos } from "./photos";
-import type { LocationId, Photo, ProgrammeId } from "./types";
-
-/* ---------------- Hero: the five highlights (FAQ brief §2) ---------------- */
+import type { Photo, ProgrammeId } from "./types";
 
 export type HeroSlide = {
   id: string;
   label: string;
-  headline: string;
-  /** No photo yet → plain colour tile (design rule). */
-  photo?: Photo;
-  caption?: string;
-  programme: ProgrammeId;
+  line: string;
+  photo: Photo;
+  href: string;
 };
 
-// The brief's order (theatre, cash flow, outbound, camping, corporate), rotated so
-// the design's opening slide, Outbound, comes first. The slider loops, so the
-// sequence is the same; starting at index 0 lets the server render the right photo.
-export const heroSlides: HeroSlide[] = [
+/** The five featured highlights (brief §3), also the hero slides. */
+export const highlights: (HeroSlide & { text: string; programme: ProgrammeId })[] = [
   {
     id: "outbound",
-    label: "Outbound training",
-    headline: "Learn, collaborate and grow beyond the classroom.",
+    label: "Outbound Training",
+    line: "Learn, collaborate and grow beyond the classroom.",
+    text: "Residential and day programmes for colleges, schools, corporates and business groups.",
     photo: photos.outboundGroupRock,
-    caption: "Outbound group, Andhra Pradesh hills",
-    programme: "outbound-3day",
-  },
-  {
-    id: "camping",
-    label: "Camping",
-    headline: "Step into nature. Discover adventure at Aare Base Camp.",
-    photo: photos.campGroup,
-    programme: "aare-camp",
-  },
-  {
-    id: "corporate",
-    label: "Corporate training",
-    headline: "Strengthen people. Build effective teams.",
-    photo: photos.boardroom,
-    programme: "corporate",
+    href: "/programmes#inbound-outbound",
+    programme: "outbound-training-college-students",
   },
   {
     id: "theatre",
-    label: "Theatre-based learning",
-    headline: "Experience stories. Explore perspectives. Build human connection.",
+    label: "Theatre-Based Learning",
+    line: "Experience stories. Explore perspectives. Build human connection.",
+    text: "Playback Theatre and experiential theatre for teams and classrooms.",
     photo: photos.theatreStage,
-    caption: "Orientation programme, Chennai",
-    programme: "theatre",
+    href: "/programmes/theatre-based-learning",
+    programme: "theatre-based-learning",
   },
   {
     id: "cash-flow",
     label: "Cash Flow Game",
-    headline: "Experience money decisions through an interactive simulation.",
+    line: "Experience money decisions through an interactive simulation.",
+    text: "Money Intelligence through game-based learning.",
     photo: photos.cashFlow,
-    programme: "cash-flow",
+    href: "/programmes/money-intelligence-cash-flow-game",
+    programme: "money-intelligence-cash-flow-game",
+  },
+  {
+    id: "camping",
+    label: "Camping",
+    line: "Step into nature. Discover outdoor experiences at Aare Base Camp.",
+    text: "Waterfalls, a moderate trek, a campfire and a night in a tent.",
+    photo: photos.aareWaterfall,
+    href: "/camps/aare-base-camp",
+    programme: "aare-base-camp",
+  },
+  {
+    id: "corporate",
+    label: "Corporate Training",
+    line: "Strengthen people. Build effective teams.",
+    text: "Emotional intelligence, workplace behaviour and team development.",
+    photo: photos.boardroomSession,
+    href: "/programmes#corporate-industry",
+    programme: "emotional-intelligence-training",
   },
 ];
 
-export const heroStartIndex = 0;
+export const hero = {
+  kicker: "Experiential Learning & Life Skills Academy",
+  // Rendered as two lines; the second in italic.
+  headline: ["Learn beyond the classroom.", "Grow beyond your limits."],
+  lead: "Experiential learning through theatre, games, outdoor camps and practical training.",
+  audiences: ["Schools", "Colleges", "Corporates", "Business Groups"],
+  primary: { label: "Explore programmes", href: "/programmes" },
+  secondary: { label: "Plan a training programme" },
+};
 
-/* ---------------- Intro: where the circles meet ---------------- */
+/** Proof points: each is a fact from the brief or the founder profile. */
+export const proof = [
+  { value: "26", unit: "years", text: "of training and facilitation experience" },
+  { value: "9", unit: "areas", text: "of learning, from theatre to TQM" },
+  { value: "11", unit: "programmes", text: "each with its own detailed page" },
+  { value: "5", unit: "audiences", text: "from school students to hotel teams" },
+];
 
 export const intro = {
-  heading: "Strengthen your inner self.",
-  lead: "IKIGAI is the Japanese idea of a reason for living. We build learning around it.",
-  body: "For 26 years our founder has worked with students, entrepreneurs and corporate teams using games, theatre, the outdoors and honest reflection. People don't sit through an IKIGAI programme. They take part in it.",
-  link: { label: "How we teach", href: "#programmes" },
-  circles: {
-    play: photos.selfie,
-    learn: photos.classroom,
-    grow: photos.trekker,
-    reflect: photos.lamp,
-  },
-};
-
-/* ---------------- Five ways in (FAQ brief §1: homepage highlights) ---------------- */
-
-export type Highlight = {
-  id: string;
-  title: string;
-  text: string;
-  photo?: Photo;
-  /** In-page link instead of the enquiry form (Camping → camp section). */
-  href?: string;
-  programme: ProgrammeId;
-  location?: LocationId;
-};
-
-export const fiveWaysIn = {
-  heading: "Five ways in",
-  intro: "Start with what your group needs. Every programme can be run at your venue or ours.",
-  items: [
-    {
-      id: "theatre",
-      title: "Theatre-based learning",
-      text: "Experience stories. Explore perspectives. Build human connection.",
-      photo: photos.theatreStage,
-      programme: "theatre",
-    },
-    {
-      id: "outbound",
-      title: "Outbound training",
-      text: "Three-day residential programmes in Kodaikanal, Bengaluru and Andhra Pradesh.",
-      photo: photos.trekker,
-      programme: "outbound-3day",
-    },
-    {
-      id: "cash-flow",
-      title: "Cash Flow Game",
-      text: "Experience money decisions through an interactive simulation.",
-      photo: photos.cashFlow,
-      programme: "cash-flow",
-    },
-    {
-      id: "camping",
-      title: "Camping",
-      text: "Step into nature at Aare Base Camp, Nagalapuram.",
-      photo: photos.campGroup,
-      href: "#camps",
-      programme: "aare-camp",
-      location: "aare",
-    },
-    {
-      id: "corporate",
-      title: "Corporate training",
-      text: "Strengthen people. Build effective teams.",
-      photo: photos.boardroom,
-      programme: "corporate",
-    },
-  ] satisfies Highlight[],
-};
-
-/* ---------------- Nine programme areas (FAQ brief §1) ---------------- */
-
-export const programmeAreas = {
-  heading: "Nine programme areas",
-  intro: "Inbound programmes come to your premises. Outbound programmes take your group to ours.",
-  items: [
-    { letter: "A", title: "Inbound & outbound training", text: "At your campus or ours, built around your group.", mode: "Inbound and outbound" },
-    { letter: "B", title: "Theatre-based learning", text: "Playback Theatre and psychodrama for teams and classrooms.", mode: "Inbound and outbound" },
-    { letter: "C", title: "Game-based learning", text: "Simulations, including the Cash Flow Game.", mode: "Inbound and public sessions" },
-    { letter: "D", title: "Corporate & industry training", text: "Leadership, communication and emotional intelligence.", mode: "Inbound and outbound" },
-    { letter: "E", title: "Spiritual & inner development", text: "Mindfulness, meditation and reflection.", mode: "Outbound" },
-    { letter: "F", title: "Personal & professional development", text: "Personality, time management, first-time managers.", mode: "Inbound and public sessions" },
-    { letter: "G", title: "Camping & hiking", text: "Aare Base Camp and guided treks.", mode: "Public camps and private groups" },
-    { letter: "H", title: "TQM training", text: "Total Quality Management for factories, in Tamil and English.", mode: "Inbound" },
-    { letter: "I", title: "Guest Service Associate training", text: "Grooming, etiquette and guest handling for hotels and retail.", mode: "Inbound" },
+  heading: "Learning that goes beyond listening",
+  body: [
+    "At IKIGAI, learning is not limited to classrooms, presentations or lectures. We create experiences where people participate, collaborate, explore challenges, discover their strengths and learn through action.",
+    "Our programmes combine Theatre-Based Learning, Game-Based Learning, Outbound Training and structured behavioural development.",
+  ],
+  // "Learning through experience" (brief §3). Kept with the logo's overlapping circles.
+  experiences: [
+    { id: "theatre", title: "Theatre", words: "Express. Listen. Understand. Connect.", photo: photos.theatreStage },
+    { id: "games", title: "Games", words: "Play. Decide. Negotiate. Learn.", photo: photos.cashFlow },
+    { id: "outdoors", title: "Outdoors", words: "Participate. Collaborate. Lead.", photo: photos.trekker },
+    { id: "training", title: "Training", words: "Reflect. Develop. Apply.", photo: photos.classroom },
   ],
 };
-
-/* ---------------- Upcoming programmes: section copy ---------------- */
 
 export const upcomingCopy = {
   heading: "Upcoming programmes",
@@ -162,40 +100,25 @@ export const upcomingCopy = {
   privateLink: "Ask for a private date",
 };
 
-/* ---------------- Founder (founder profile) ---------------- */
-
-export const founder = {
-  name: "Suresh Ramakrishnan",
-  role: "Founder and lead trainer",
-  photo: photos.founder,
-  // TODO(approval): adapted from his purpose statement in the profile. The design
-  // deck says this quote needs Suresh's OK before launch.
-  quote:
-    "I want to pass on what I have learned to young minds, in entrepreneurship, ideas and execution, marketing, communication and life skills.",
-  credentials: [
-    { label: "26 years", text: "Advertising, branding, consulting and training" },
-    { label: "Loyola College, Chennai", text: "BA Sociology" },
-    { label: "Tamil Nadu University", text: "MSc Counselling & Psychotherapy" },
-    { label: "IIT Madras and IIT Roorkee", text: "Design Thinking, Visual Communication" },
-  ],
+export const finalCta = {
+  heading: "Let's design a learning experience for your group.",
+  lead: "Tell us about your institution, organisation or group. We will work with you to identify a suitable programme, format and learning objective.",
 };
 
-/* ---------------- Clients (founder profile: engagements) ---------------- */
-
-// TODO(approval): the design deck asks for permission to show these names.
+// TODO(approval): the design deck asks for permission to show these names. Source: founder profile.
 export const clients = {
   heading: "Where we've trained",
+  intro: "Organisations and institutions Suresh Ramakrishnan has worked with.",
   names: [
     "KBR Engineering",
-    "Guvi HCL",
     "Ocean Spray Resort",
+    "GUVI HCL",
     "Sathyabama University",
     "Karnavati University",
-    "Dr. M.G.R. University",
     "Sairam Medical College",
     "Loyola College",
     "Vels University",
-    "MCC",
+    "MCC College",
     "SRM College",
   ],
 };

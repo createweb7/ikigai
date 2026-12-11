@@ -11,36 +11,36 @@ and, for the logo, in `~/Desktop/ikigai`. Each was copied into `assets/photos/` 
 No stock and no AI-generated images. The AI banners and collages in `images/` are not used,
 apart from the real session photo cut out of the Cash Flow banner (see below).
 
-## Used on the site
+## Photos (all in `assets/photos/`)
 
-| File in `assets/photos/` | Original file | Where it is used |
+Where each one is used is set in `content/*.ts`; `content/photos.ts` holds the alt text.
+
+| File | Original | Main uses |
 |---|---|---|
-| `outbound-group-rock-ap-hills.jpg` | ikigai training academy home page image.jpg | Hero slide 1 (Outbound) |
-| `camp-group-campus.jpg` | ikigai training academy IMG20251102063616.jpg | Hero slide 2 (Camping), Five ways in: Camping |
-| `corporate-boardroom-training.jpg` | founder suresh.jpeg | Hero slide 3 (Corporate), Five ways in: Corporate |
-| `theatre-orientation-stage.jpg` | ikigai training academyTa workshop.JPG | Hero slide 4 (Theatre), Five ways in: Theatre |
-| `outbound-trekker-hills.jpg` | ikigai training academy 1.jpg | Intro circle "Grow", Five ways in: Outbound |
-| `campus-group-selfie.jpg` | ikigai training academy13.jpg | Intro circle "Play" |
-| `classroom-workshop.jpg` | college.jpg | Intro circle "Learn" |
-| `reflection-lamp.jpg` | ikigai training academy5 (2).jpg | Intro circle "Reflect" |
-| `aare-hills-trek-rest.jpg` | ikigai training academy3.jpg | Aare Base Camp |
-| `cash-flow-game-session.jpg` | cashflow final.jpg.jpeg (in `images/`) | Hero slide 5 (Cash Flow), Five ways in: Cash Flow. Only the real photo in the middle of this marketing banner was cropped out (4440 × 2590, then 2400 px wide); none of the banner's graphics or text. The photo had already been upscaled inside the banner, so it is a little soft. |
-| `founder-suresh-classroom.jpg` | founder .jpg | Founder. 130 px cut from the bottom to remove the camera's date stamp. |
+| `outbound-group-rock-ap-hills.jpg` | `for maha images/hill image.jpg` (a sharper 4123 px original of the earlier home page image) | Hero slide 1, Outbound highlight |
+| `theatre-orientation-stage.jpg` | ikigai training academyTa workshop.JPG | Hero slide 2, Theatre-Based Learning, intro circle "Theatre" |
+| `cash-flow-game-session.jpg` | cashflow final.jpg.jpeg (in `images/`): only the real photo in the middle was cropped out, none of the banner graphics (approved 7 Dec 2026). Slightly soft. | Hero slide 3, Money Intelligence, intro circle "Games" |
+| `aare-waterfall-pool.jpg` | frame: ikigai training academy Join Us for a Nature Camp Near Pichatur.mp4 | Hero slide 4, Aare Base Camp hero, IKIGAI Camps |
+| `aare-archery.jpg`, `aare-kayaking.jpg` | frames: the same Pichatur video (it captions "Kayaking at Aare Base Camp") | Aare gallery, IKIGAI Camps |
+| `corporate-boardroom-session.jpg` | frame: ikigai training academy ww.mp4 | Hero slide 5, Workplace Behaviour, Corporates audience |
+| `ei-session-four-pillars.jpg` | frame from one of IKIGAI's session videos in the same folder | Emotional Intelligence, Moments strip |
+| `gsa-discussion-circle.jpg`, `gsa-team-activity.jpg`, `gsa-cup-exercise.jpg`, `gsa-partner-exercise.jpg` | frames: Empowering hospitality Excellence at Ocean Spray 5th and 6th of may 2025 d.mp4 and GSA 18th and 19th.mp4 | Guest Service Associate Training, Hotels audience |
+| `college-camp-circle.jpg`, `college-camp-circle-wide.jpg` | frames: ikigai training academyhjk.mp4 (1280 × 720) | College camps, Colleges audience |
+| `camp-campfire.jpg`, `trek-forest-path.jpg`, `trek-stream-crossing.jpg` | frames: ikigai training academyInsta video 1–3.mp4 | Aare gallery, IKIGAI Camps, Moments strip |
+| `camp-group-campus.jpg` | ikigai training academy IMG20251102063616.jpg | School camps, Schools audience |
+| `outbound-trekker-hills.jpg` | ikigai training academy 1.jpg | Corporate outbound (stand-in), intro circle "Outdoors" |
+| `classroom-workshop.jpg` | college.jpg | On-campus training, intro circle "Training" |
+| `campus-group-hills.jpg` | ikigai training academy12.jpg | Business groups (stand-in) |
+| `founder-suresh-classroom.jpg` | founder .jpg (date stamp cropped off) | Founder, About |
+| `aare-hills-trek-rest.jpg` | ikigai training academy3.jpg | Aare gallery |
+| `corporate-boardroom-training.jpg`, `campus-group-selfie.jpg`, `auditorium-audience.jpg`, `meditation-hall.jpg`, `reflection-lamp.jpg`, `valley-view.jpg`, `orientation-auditorium-wide.jpg`, `campus-tea-reflection.jpg`, `team-roadside-group.jpg`, `corporate-meeting-panorama.jpg` | the earlier set (see git history) | Galleries, the Spiritual area tile, spares |
 
-## Approved but not used yet
+**Video frames.** For each one the sharpest frame within about ±0.8 s was chosen, cropped
+clear of the IKIGAI logo and captions burnt into the videos, given the same grade as the
+photos, and stripped of metadata. They are 720p to 1080p, so they are used at moderate sizes.
 
-These are available if a section needs another photo:
-
-| File in `assets/photos/` | Original file |
-|---|---|
-| `valley-view.jpg` | ikigai training academy.jpg |
-| `meditation-hall.jpg` | ikigai training academy11.jpg |
-| `campus-group-hills.jpg` | ikigai training academy12.jpg |
-| `orientation-auditorium-wide.jpg` | ikigai training academy4.jpg |
-| `campus-tea-reflection.jpg` | ikigai training academy6.jpg |
-| `team-roadside-group.jpg` | ikigai training academy7.jpg |
-| `corporate-meeting-panorama.jpg` | ikigai training academy8.jpg |
-| `auditorium-audience.jpg` | ikigai training academy 2.JPG |
+**Not used:** the AI clip-art for the nine categories in `for maha images`, and the banners in
+`for maha images` that duplicate the AI banners in `images/`.
 
 ## Brand files (`assets/brand/`)
 
@@ -52,13 +52,13 @@ These are available if a section needs another photo:
 
 ## Still missing
 
-- **Cash Flow Game:** the original phone photo of the session would be sharper than the
-  copy cut out of the banner. `Cash Flow Game_ Financial Learning Experience.png` in
-  `images/` is AI-generated and must not be used.
-- **Playback Theatre / psychodrama:** no photo of a performance. The theatre tile uses the
-  orientation-stage photo.
-- **Corporate:** `corporate-boardroom-training.jpg` is the only corporate photo, and it is
-  portrait (1204 × 1600), so the wide hero crops it hard. A landscape photo of a corporate
-  session would suit the hero better.
-- **Logo:** only a 492 px PNG exists. An SVG or a large PNG would make the logo sharper
-  on high-resolution screens.
+- **Playback Theatre / psychodrama:** no photo of a session. The theatre page shows a
+  labelled placeholder in its gallery.
+- **Negotiation Game:** no photo at all. The page uses a labelled placeholder.
+- **Corporate outbound** and **business groups (BNI, Rotary):** the pages use related
+  outdoor photos as stand-ins.
+- **Cash Flow Game:** the original phone photo would be sharper than the crop from the banner.
+- **Kodaikanal and Bengaluru:** no photos (they are proposed locations).
+- **Photo consent:** several photos show identifiable students and school children. IKIGAI
+  should confirm it has consent to publish them.
+- **Logo:** only a 492 px PNG exists. An SVG or a large PNG would be sharper.

@@ -1,13 +1,22 @@
-// Site-wide facts. Sources: design PDF, founder profile, and contact details
+// Site-wide facts. Sources: founder profile, the final developer brief, and contact details
 // supplied by the client on 5 Dec 2026 (phone, Instagram, Facebook).
 
 export const site = {
   name: "IKIGAI Training Academy",
+  positioning: "Experiential Learning & Life Skills Academy",
   tagline: "Strengthen your inner self",
-  summary: "Experiential learning through theatre, games and the outdoors. Chennai, India.",
+  supporting: "Learn. Participate. Grow.",
+  summary:
+    "Experiential learning and life skills through theatre, games, outbound camps and practical training. Chennai, India.",
   email: "suresh260377@gmail.com",
   phoneDisplay: "+91 95000 16622",
   phoneHref: "tel:+919500016622",
+  // TODO(confirm): the brief asks for "the verified official number" for WhatsApp. This is the
+  // phone number the client supplied, which also appears on IKIGAI's own videos.
+  whatsapp: {
+    number: "919500016622",
+    message: "Hello IKIGAI, I'd like to know more about your programmes.",
+  },
   social: [
     { label: "Instagram", href: "https://www.instagram.com/ikigai_life_coaching_/" },
     { label: "Facebook", href: "https://www.facebook.com/tentcamps" },
@@ -16,27 +25,19 @@ export const site = {
   ],
 } as const;
 
-/** Header menu. Each href is a section id on the one page. */
-export const nav = [
-  { label: "Programmes", href: "#programmes" },
-  { label: "Upcoming", href: "#upcoming" },
-  { label: "IKIGAI Camps", href: "#camps" },
-  { label: "About", href: "#about" },
-  { label: "FAQ", href: "#faq" },
-] as const;
+export function whatsappHref(message: string = site.whatsapp.message) {
+  return `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(message)}`;
+}
 
-export const footer = {
-  programmes: [
-    { label: "Theatre-based learning", href: "#programmes" },
-    { label: "Cash Flow Game", href: "#programmes" },
-    { label: "Outbound training", href: "#programmes" },
-    { label: "Corporate training", href: "#areas" },
-    { label: "TQM and GSA", href: "#areas" },
-  ],
-  onThisPage: [
-    { label: "Upcoming programmes", href: "#upcoming" },
-    { label: "Aare Base Camp", href: "#camps" },
-    { label: "About Suresh", href: "#about" },
-    { label: "FAQ", href: "#faq" },
-  ],
-};
+/**
+ * Main navigation. Keeps the existing site's six destinations (Programmes, Upcoming,
+ * IKIGAI Camps, About, FAQ, Enquire), as the brief requires (Part 3 D).
+ * Programmes opens a menu with the nine categories and the 11 pages.
+ */
+export const nav = [
+  { label: "Programmes", href: "/programmes", menu: "programmes" as const },
+  { label: "IKIGAI Camps", href: "/camps" },
+  { label: "Upcoming", href: "/#upcoming" },
+  { label: "About", href: "/about" },
+  { label: "FAQ", href: "/#faq" },
+];

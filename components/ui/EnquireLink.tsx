@@ -3,30 +3,23 @@
 import type { MouseEvent, ReactNode } from "react";
 import { ENQUIRY_ID, useEnquiry } from "@/components/enquiry/EnquiryContext";
 import type { EnquiryPrefill } from "@/content/types";
-
-const variants = {
-  ember:
-    "inline-flex items-center justify-center rounded-pill bg-ember px-6 py-3 font-sans text-small font-semibold text-white transition-colors hover:bg-forest",
-  white:
-    "inline-flex items-center justify-center rounded-pill bg-white px-7 py-4 font-sans text-small font-semibold text-ink transition-colors hover:bg-butter",
-  underline:
-    "font-sans font-semibold text-ink underline decoration-ember decoration-2 underline-offset-[6px] hover:decoration-ink",
-  plain: "",
-} as const;
+import { ArrowRight, buttonStyles, type ButtonVariant } from "./primitives";
 
 type Props = {
   prefill?: EnquiryPrefill;
-  variant?: keyof typeof variants;
+  variant?: ButtonVariant;
+  arrow?: boolean;
   className?: string;
   children: ReactNode;
   "aria-label"?: string;
 };
 
 /**
- * Every "Enquire" action on the page. It is a real link to #enquire (works
- * without JavaScript); with JS it also pre-selects the programme/location.
+ * Every "Enquire" action. A real link to the page's enquiry form (#enquire), so it works
+ * without JavaScript; with JS it also pre-selects the programme, location and audience.
+ * There is no booking and no payment anywhere: every button leads here.
  */
-export function EnquireLink({ prefill, variant = "ember", className = "", children, ...rest }: Props) {
+export function EnquireLink({ prefill, variant = "primary", arrow = false, className = "", children, ...rest }: Props) {
   const { openEnquiry } = useEnquiry();
   function onClick(e: MouseEvent<HTMLAnchorElement>) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -34,8 +27,9 @@ export function EnquireLink({ prefill, variant = "ember", className = "", childr
     openEnquiry(prefill);
   }
   return (
-    <a href={`#${ENQUIRY_ID}`} onClick={onClick} className={`${variants[variant]} ${className}`} {...rest}>
+    <a href={`#${ENQUIRY_ID}`} onClick={onClick} className={`${buttonStyles[variant]} ${className}`} {...rest}>
       {children}
+      {arrow ? <ArrowRight /> : null}
     </a>
   );
 }

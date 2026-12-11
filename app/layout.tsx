@@ -1,57 +1,46 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Newsreader } from "next/font/google";
+import { Hanken_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/site-url";
 
-// Archivo: all sans text. The wdth axis gives the expanded display headlines
-// (font-stretch 125%) and the condensed date numerals (75%) from one file.
-// Self-hosted, trimmed to the weights and widths in use: see app/fonts/README.md.
-const archivo = localFont({
-  src: "./fonts/archivo-latin-var.woff2",
-  weight: "400 700",
-  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
-  variable: "--font-archivo",
+// Fraunces: headlines and italic accents. Self-hosted, trimmed to the one weight the site uses
+// (420) with the optical-size axis kept for the display cut: about half the size of the Google
+// files. Rebuild steps: app/fonts/README.md.
+const fraunces = localFont({
+  src: [
+    { path: "./fonts/fraunces-latin-opsz.woff2", weight: "420", style: "normal" },
+    { path: "./fonts/fraunces-italic-latin-opsz.woff2", weight: "420", style: "italic" },
+  ],
+  variable: "--font-fraunces",
   display: "swap",
+  fallback: ["Georgia", "serif"],
+  adjustFontFallback: "Times New Roman",
 });
 
-// Newsreader: serif body, lead and the italic founder quote.
-// Named in the design deck (docs/IKIGAI_Design_A_deck.pdf, p.2).
-const newsreader = Newsreader({
+// Hanken Grotesk: body text, navigation, labels and buttons.
+const hanken = Hanken_Grotesk({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal"],
-  variable: "--font-newsreader",
+  variable: "--font-hanken",
   display: "swap",
-});
-// Italic is only used for the founder quote, far down the page: not preloaded.
-const newsreaderItalic = Newsreader({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["italic"],
-  variable: "--font-newsreader-italic",
-  display: "swap",
-  preload: false,
 });
 
 // Read once at build time (reading env during render makes the /studio shell dynamic).
 const ON_VERCEL = Boolean(process.env.VERCEL);
 
 const description =
-  "Experiential learning through theatre, games, outbound training and camps in Chennai. Programmes for schools, colleges, corporates and individuals, plus weekend camps at Aare Base Camp.";
+  "IKIGAI Training Academy, Chennai: experiential learning and life skills through theatre, games, outbound camps and practical training, for schools, colleges, corporates and business groups.";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl(),
   title: { default: `${site.name}: ${site.tagline}`, template: `%s | ${site.name}` },
   description,
   applicationName: site.name,
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "/",
     siteName: site.name,
     title: `${site.name}: ${site.tagline}`,
     description,
@@ -61,12 +50,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#13281f",
+  themeColor: "#183b43",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${archivo.variable} ${newsreader.variable} ${newsreaderItalic.variable}`}>
+    <html lang="en-IN" className={`${fraunces.variable} ${hanken.variable}`}>
       <body>
         {children}
         {/* Only on Vercel: elsewhere the script URL does not exist. */}

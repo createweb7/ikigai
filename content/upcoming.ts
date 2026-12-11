@@ -24,7 +24,7 @@ export const sampleProgrammes: UpcomingProgramme[] = [
     fee: "₹1,800",
     feeDetail: "Sample row",
     status: "upcoming",
-    programme: "aare-camp",
+    programme: "aare-base-camp",
     locationId: "aare",
   },
   {
@@ -38,7 +38,7 @@ export const sampleProgrammes: UpcomingProgramme[] = [
     fee: "Fee on enquiry",
     feeDetail: "Open to all",
     status: "upcoming",
-    programme: "theatre",
+    programme: "theatre-based-learning",
   },
   {
     id: "sample-cashflow",
@@ -51,7 +51,7 @@ export const sampleProgrammes: UpcomingProgramme[] = [
     fee: "Fee on enquiry",
     feeDetail: "Ages 16 and up",
     status: "full",
-    programme: "cash-flow",
+    programme: "money-intelligence-cash-flow-game",
   },
   {
     id: "sample-outbound",
@@ -65,7 +65,7 @@ export const sampleProgrammes: UpcomingProgramme[] = [
     fee: "By proposal",
     feeDetail: "For teams",
     status: "postponed",
-    programme: "outbound-3day",
+    programme: "outbound-training-corporates",
     locationId: "kodaikanal",
   },
 ];

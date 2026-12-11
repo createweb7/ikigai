@@ -1,48 +1,54 @@
 # Launch checklist
 
-The site only states facts that IKIGAI has confirmed. Everything below is still open.
+The site only states facts IKIGAI has confirmed. Everything below is still open.
 Each item says where to change it once the answer is known.
 
-## 1. Facts to confirm with IKIGAI
+## 1. Design approval (brief Part 2 §13)
+
+- [ ] **Homepage, one programme page and the Aare Base Camp page** approved before the
+      remaining pages are built: Gallery (with filters), Programme Calendar (calendar and
+      list views, event pages), and separate FAQ and Contact pages.
+
+## 2. Facts to confirm with IKIGAI
 
 | Question | Now on the site | Where to change it |
 |---|---|---|
-| Aare Base Camp: is ₹1,800 **per person**? What does it include (food, tent, transport)? | "₹1,800", with a red note: "Inclusions to be confirmed" | `content/aare.ts` → `facts` |
-| Aare: meeting point or map pin, tents and bedding, washrooms, safety arrangements, rain policy | Not mentioned | `content/aare.ts`, `content/faq.ts` |
-| Cancellation, transfer and refund policy | Not mentioned | `content/faq.ts` (add a topic or an item) |
-| Certificates: are they given, and for which programmes? | Not mentioned | `content/faq.ts` |
-| How fast IKIGAI replies to enquiries | "We reply by email." No time is promised. | `content/enquiry.ts`, `content/home.ts` → `upcomingCopy` |
+| **WhatsApp number.** The brief asks for "the verified official number". | +91 95000 16622 (the number the client gave, also on IKIGAI's videos) | `content/site.ts` → `whatsapp` |
+| **Which phone number?** The founder profile also lists +91 98844 41688. | +91 95000 16622 | `content/site.ts` |
+| Aare Base Camp: is ₹1,800 **per person**? What does it include (food, tent, transport)? | "₹1,800", noted "Basis and inclusions to be confirmed" | `content/camps.ts` → `aare.facts`, `aare.faqs` |
+| Aare: meeting point, tents and bedding, washrooms, safety and first aid, menu, weather and refund policy | Listed as "Confirmed with you when you enquire" | `content/camps.ts` → `aare.toConfirm` |
+| Aare: are **kayaking and archery** part of the camp? They appear in IKIGAI's Aare video but not in the itinerary. | Shown in photos only, not promised in the text | `content/camps.ts` |
+| **Aari Falls:** a separate place from Aare Base Camp, or the same? | Not mentioned | `content/camps.ts` → `campLocations` |
+| Kodaikanal and Bengaluru: venues, activities, facilities | "Proposed", venue confirmed per programme | `content/camps.ts` |
+| Programme durations, group sizes and venues marked "confirmed for each booking" | Stated as such | `content/programmes.ts` → `facts`, `faqs` |
+| How fast IKIGAI replies to enquiries (brief §9) | "We reply by email." No time is promised. | `content/faq.ts`, `content/enquiry.ts` |
+| Certificates, cancellation and refund policy | Not mentioned | `content/faq.ts` |
 | Real programme dates | None. Upcoming says "No public dates are announced right now." | Sanity Studio at `/studio` (or `content/upcoming.ts`) |
-| **Which phone number?** The client gave +91 95000 16622, but the founder profile lists +91 98844 41688. | +91 95000 16622 | `content/site.ts` |
-| WhatsApp number. The brief asks for a WhatsApp enquiry link "once the number is provided". | No WhatsApp link | `content/site.ts` and `components/sections/Footer.tsx` |
 | Official email. The site uses the founder's Gmail. | suresh260377@gmail.com | `content/site.ts`, and `ENQUIRY_TO_EMAIL` |
 | Postal address. Only "Chennai" is used. | Chennai | `content/site.ts`, `components/JsonLd.tsx` |
-| LinkedIn: the founder's personal profile is linked in the footer. Is there a company page? | Founder's profile | `content/site.ts` |
+| LinkedIn: the founder's personal profile is linked. Is there a company page? | Founder's profile | `content/site.ts` |
 
-## 2. Approvals
+## 3. Approvals
 
-- [ ] **Founder quote.** The quote in the About section is adapted from Suresh's purpose
-      statement in his profile. The design deck asks for his OK. `content/home.ts` → `founder.quote`
-- [ ] **Client names.** "Where we've trained" lists 11 organisations from the founder
-      profile. The deck asks for permission to show them. `content/home.ts` → `clients`
-- [ ] **Body font.** Newsreader is named in the design deck. Ask the designer to confirm
-      it on the live site.
-- [ ] **Changes from the PDF** (see section 5) are acceptable.
+- [ ] **Client names.** "Where we've trained" lists 10 organisations from the founder
+      profile. Permission to show them. `content/home.ts` → `clients`
+- [ ] **Founder tagline** ("Creating learning experiences that bring out the best in people.")
+      as a pull quote. `content/founder.ts`
+- [ ] **Photo consent** for photos that show identifiable students and children.
+- [ ] **New look:** deep teal, off-white and sand (from the logo flower), Fraunces for
+      headings and Hanken Grotesk for text. The logo red is kept for the logo only, as the
+      brief asks to "avoid excessive red".
 
-## 3. Missing material
+## 4. Missing material
 
-- [ ] **Cash Flow Game:** the original phone photo of the session. The site uses the photo cut
-      out of the Cash Flow banner, which is slightly soft on phones.
-- [ ] Photo of a **Playback Theatre / psychodrama** session.
-- [ ] A **landscape corporate** photo for the hero. The current one is portrait.
-- [ ] The **logo as SVG**, or a PNG at least 1500 px wide.
-- [ ] **Privacy policy** and **terms**. The form collects names, emails and phone
-      numbers, so a privacy policy is needed before launch. Its link goes in the footer
-      (`components/sections/Footer.tsx`, marked with a comment).
+See `docs/photo-inventory.md` → "Still missing" (Playback Theatre, Negotiation Game,
+corporate outbound, business groups, camp locations, a larger logo).
 
-See `docs/photo-inventory.md` for the photos already in use.
+- [ ] **Privacy policy** and **terms**. The form collects names, emails and phone numbers,
+      so a privacy policy is needed before launch. Links go in the footer
+      (`components/layout/SiteFooter.tsx`, marked with a TODO).
 
-## 4. Technical setup (see README)
+## 5. Technical setup (see README)
 
 - [ ] Domain bought and added in Vercel. `NEXT_PUBLIC_SITE_URL` set to it.
 - [ ] Resend: domain verified; `RESEND_API_KEY`, `ENQUIRY_TO_EMAIL` and `ENQUIRY_FROM_EMAIL` set.
@@ -52,26 +58,10 @@ See `docs/photo-inventory.md` for the photos already in use.
 - [ ] `NEXT_PUBLIC_SHOW_SAMPLE_EVENTS` is **not** set in production.
 - [ ] Vercel Analytics enabled.
 - [ ] After going live:
-  - [ ] Send one real enquiry: check both emails arrive and that Reply-To is the visitor.
-  - [ ] Add one test programme in Studio and check that it appears; delete it and check
-        that it disappears.
+  - [ ] Send one real enquiry from a programme page: check both emails arrive, the programme
+        and audience are right, and Reply-To is the visitor.
+  - [ ] Tap the WhatsApp button on a phone and check the chat opens with the right number.
+  - [ ] Add one test programme in Studio and check that it appears; delete it again.
   - [ ] Run Lighthouse on the live URL.
   - [ ] Submit `/sitemap.xml` in Google Search Console.
-  - [ ] Test the page with Google's Rich Results Test.
-
-## 5. Where the site differs from the design PDF (for the designer)
-
-- **Hero order:** Outbound, Camping, Corporate, Theatre, Cash Flow. This is the brief's
-  order, rotated so the design's opening slide (Outbound) comes first.
-- **FAQ:** grouped into topics with pills, because the brief has page-wise FAQs and the
-  site is one page. The sub-line under the heading changed to match.
-- **Cash Flow tile:** shows a real photo of a Cash Flow Game session instead of the
-  PDF's plain butter tile (client's request, 7 Dec 2026).
-- **Enquiry form fields:** a slightly darker red than the band (#BF321D). The PDF's
-  colour did not reach AA contrast for the field text.
-- **Small red text on light backgrounds:** uses #C0341F instead of #D43923, for the
-  same reason.
-- **Menu button over the hero (mobile):** has a dark translucent backing so it stays
-  readable over light parts of the photo.
-- **Hero height:** 92% of the screen rather than full height, so a little of the next
-  section shows and the page loads faster.
+  - [ ] Test a programme page with Google's Rich Results Test.

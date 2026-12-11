@@ -2,7 +2,7 @@
 
 import { headers } from "next/headers";
 import { Resend } from "resend";
-import { locationOptions, programmeOptions } from "@/content/enquiry";
+import { audienceOptions, locationOptions, programmeOptions } from "@/content/enquiry";
 import { site } from "@/content/site";
 import { enquirySchema, fieldErrorsFrom, type Enquiry, type EnquiryState } from "@/lib/enquiry-schema";
 import { verifyTurnstile } from "@/lib/turnstile";
@@ -23,10 +23,12 @@ function enquiryRows(e: Enquiry): [string, string][] {
     ["Email", e.email],
     ["Phone", e.phone],
     ["Organisation", e.organisation || "—"],
+    ["For", labelOf(audienceOptions, e.audience)],
     ["Programme", labelOf(programmeOptions, e.programme)],
     ["Location", labelOf(locationOptions, e.location)],
     ["Number of people", String(e.people)],
-    ["Message", e.message || "—"],
+    ["Preferred dates", e.preferredDate || "—"],
+    ["Requirements", e.message || "—"],
   ];
 }
 

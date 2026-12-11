@@ -1,16 +1,23 @@
 # Fonts
 
-`archivo-latin-var.woff2` is Archivo (SIL Open Font License 1.1, © The Archivo Project
-Authors, https://github.com/Omnibus-Type/Archivo), self-hosted to keep the first load small.
+`fraunces-latin-opsz.woff2` and `fraunces-italic-latin-opsz.woff2` are Fraunces (SIL Open Font
+License 1.1, © The Fraunces Project Authors, https://github.com/undercasetype/Fraunces),
+self-hosted to keep the first load small.
 
-It is the Google Fonts "latin" subset, limited to the axes the site uses:
-weight 400–700 and width 75–125% (about 76 KB instead of 90 KB). To rebuild it from the
-full variable font (needs `pip install fonttools brotli`):
+They are the Google Fonts "latin" subsets with the weight pinned to 420 (the only weight the
+site uses, `font-display` in `app/globals.css`) and the optical-size axis kept at 14–144, so
+large headlines get the display cut. About 35 KB + 42 KB instead of 67 KB + 82 KB.
+
+To rebuild (needs `pip install fonttools brotli`), from the Google Fonts latin woff2 files
+with the `opsz` and `wght` axes:
 
 ```sh
-fonttools varLib.instancer Archivo-VariableFont.ttf wght=400:700 wdth=75:125 -o ranged.ttf
-pyftsubset ranged.ttf --layout-features='*' --flavor=woff2 --output-file=archivo-latin-var.woff2 \
-  --unicodes="U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+fonttools varLib.instancer Fraunces-latin.woff2 wght=420 opsz=14:144 -o fraunces-latin-opsz.woff2
+fonttools varLib.instancer Fraunces-Italic-latin.woff2 wght=420 opsz=14:144 -o fraunces-italic-latin-opsz.woff2
 ```
 
-Need weight 300 or 800 later? Widen the `wght` range and rebuild.
+Need another weight later (for example a bolder headline)? Keep a `wght` range instead of a
+single value and update the `weight` in `app/layout.tsx`.
+
+Hanken Grotesk (body, navigation, buttons) still comes from `next/font/google`.
+`₹` is in neither font's latin subset: `lib/rupee.tsx` renders it in a system font.

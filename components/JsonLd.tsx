@@ -1,5 +1,5 @@
 import { faqTopics } from "@/content/faq";
-import { founder } from "@/content/home";
+import { founder } from "@/content/founder";
 import { site } from "@/content/site";
 import type { UpcomingProgramme } from "@/content/types";
 import { getUpcomingProgrammes } from "@/lib/upcoming";
@@ -18,7 +18,7 @@ function rupees(fee?: string) {
   return m ? Number(m[1].replace(/,/g, "")) : undefined;
 }
 
-function Script({ data }: { data: object }) {
+export function Script({ data }: { data: object }) {
   // Escape "<" so content can never close the script tag.
   return (
     <script
@@ -28,17 +28,21 @@ function Script({ data }: { data: object }) {
   );
 }
 
-/** Structured data built from the same content the page shows. */
+/** The organisation's @id, so other pages' structured data can point to it. */
+export function orgId() {
+  return `${new URL("/", siteUrl()).toString()}#organization`;
+}
+
+/** Home page structured data, built from the same content the page shows. */
 export async function JsonLd() {
   const base = siteUrl();
   const url = new URL("/", base).toString();
-  const orgId = `${url}#organization`;
   const programmes = await getUpcomingProgrammes();
 
   const organization = {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
-    "@id": orgId,
+    "@id": orgId(),
     name: site.name,
     slogan: site.tagline,
     description: site.summary,
@@ -87,7 +91,7 @@ export async function JsonLd() {
           addressCountry: "IN",
         },
       },
-      organizer: { "@id": orgId },
+      organizer: { "@id": orgId() },
       // An offer only when the fee is a confirmed rupee amount. Enquiry only, no online booking.
       ...(price
         ? {

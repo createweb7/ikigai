@@ -1,14 +1,12 @@
 @import "tailwindcss";
 
 /*
- * IKIGAI design tokens.
- * Source: docs/IKIGAI_One_Page_Website.pdf (1440px artboard). The main
- * colours and both fonts are named in docs/IKIGAI_Design_A_deck.pdf (p.2);
- * the rest were sampled and measured from the artboard. Tailwind v4 reads
- * its theme from this @theme block (there is no tailwind.config.js).
- *
- * The default Tailwind palette is switched off on purpose: only these colours
- * exist, so off-brand greys and blues cannot creep in.
+ * IKIGAI design tokens (redesign, Dec 2026).
+ * Palette from the final developer brief (docs/IKIGAI_Final_Website_Content_and_Claude_Developer_Brief.docx §11):
+ * deep teal #183B43, medium grey #999999, off-white #F5F6F2. "Avoid excessive red": the logo
+ * red stays in the logo. A warm sand from the logo's flower is the only accent.
+ * Tailwind v4 reads its theme from this @theme block (there is no tailwind.config.js).
+ * The default palette is switched off: only these colours exist.
  */
 @theme {
   /* ---------- Colour ---------- */
@@ -17,120 +15,84 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  /* Surfaces */
-  --color-sage: #e8ece7; /* "Hill mist": main page background */
-  --color-paper: #f6f6f4; /* Upcoming programmes band */
-  --color-forest: #13281f; /* ink, founder band, footer, dark buttons */
-  --color-ember: #d43a23; /* "IKIGAI red", from the logo: logo, Enquire and actions only */
-  --color-ember-field: #bf321d; /* form fields on the red band. Darker than the band (PDF had
-                                   lighter #d9503d) so white text passes AA: 5.7:1 */
-  --color-ember-text: #c0341f; /* small red text on sage/paper/butter (times, letters). #d43a23
-                                  is 3.97:1 on sage; this is 4.69:1 and looks the same */
-  --color-butter: #fef1bd; /* Cash Flow tile, camp-rule panel */
+  /* Brand */
+  --color-teal: #183b43; /* deep teal: headings, dark bands, primary buttons */
+  --color-teal-deep: #10292f; /* footer, pressed states */
+  --color-teal-soft: #2b545d; /* hover on teal, borders on dark */
+  --color-grey: #999999; /* brand grey: hairlines and decoration only (2.8:1, never for text) */
+  --color-cream: #f5f6f2; /* off-white page background */
 
-  /* Text */
-  --color-ink: #13281f; /* headings */
-  --color-copy: #4b5a52; /* serif body copy on sage/paper */
-  --color-moss: #4f6b4c; /* "Moss": quiet details, meta labels, alternate client names */
-  --color-gold: #f3d394; /* small labels on forest */
-  --color-mist: #c9d3ce; /* secondary text on forest */
+  /* Supporting */
+  --color-mist: #dfe8e6; /* light teal tint: chips, quiet panels */
+  --color-stone: #ebece6; /* alternate band on cream */
+  --color-ink: #13262b; /* body text on light */
+  --color-muted: #536166; /* secondary text on light: 6.2:1 on cream */
+  --color-rule: #d3d8d2; /* hairlines on cream */
+  --color-rule-dark: #34585f; /* hairlines on teal */
+  --color-on-teal: #c9d7d6; /* secondary text on teal: 7.5:1 */
+  --color-sand: #e7b868; /* warm accent (logo flower): small marks, accents on teal (6.4:1) */
+  --color-sand-soft: #f4e6c8; /* camp-rule panel, missing-photo tile */
+  --color-ember: #d43a23; /* logo red: the logo only */
+  --color-error: #b3261e; /* form errors: 6.4:1 on cream */
+  --color-error-soft: #fbe9e7;
+  --color-error-ink: #8c1d18;
 
-  /* Lines */
-  --color-rule: #cfd6ce; /* hairlines between rows on sage */
-  --color-rule-dark: #2f4339; /* hairlines on forest */
-
-  /* Category badges (Upcoming programmes) */
-  --color-tag-camping: #dde5d6;
-  --color-tag-theatre: #f2cfd7;
-  --color-tag-game: #faf3cc;
-  --color-tag-outbound: #fbd49a;
-
-  /* Accent circles (Cash Flow tile motif, hero slide dots) */
+  /* Logo circle motif */
   --color-sun: #ffc86e;
   --color-blush: #f3b699;
   --color-clay: #d9bc9c;
 
   /* ---------- Type ---------- */
-  /* Wired to next/font CSS variables set in app/layout.tsx */
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
 
-  /*
-   * Type scale. Fluid between 390px and 1440px viewports; the max value is
-   * the size measured on the 1440 artboard.
-   *   display-xl  hero headline            112 / 0.9
-   *   display-feature  camp banner heading 88 / 0.95
- *   display-l   section headings          64 / 0.95
-   *   display-m   sub-section headings      60 / 1
-   *   title-l     feature titles            26 / 1.1  (Five ways in)
-   *   title-m     list titles               22 / 1.15 (programme areas, Upcoming rows)
-   *   title-s     small titles              22 / 1.25 (FAQ q, camp highlights)
-   *   date        condensed date numerals   52 / 1
-   *   quote       founder quote, italic     44 / 1.25
-   *   lead        intro serif               24 / 1.5
-   *   body        serif body                18 / 1.65
-   *   label       sans meta                 14 / 1.4
-   */
-  --text-display-xl: clamp(3rem, 1.51rem + 6.1vw, 7rem);
-  --text-display-xl--line-height: 0.9;
-  --text-display-xl--letter-spacing: -0.01em;
-  --text-display-l: clamp(2.375rem, 1.82rem + 2.29vw, 4rem);
-  --text-display-l--line-height: 0.95;
-  --text-display-l--letter-spacing: -0.005em;
-  --text-display-feature: clamp(2.75rem, 1.93rem + 3.33vw, 5.5rem); /* "Aare Base Camp", 88 */
-  --text-display-feature--line-height: 0.95;
-  --text-display-m: clamp(2.125rem, 1.52rem + 2.48vw, 3.75rem);
-  --text-display-m--line-height: 1;
-  --text-title-l: clamp(1.5rem, 1.45rem + 0.19vw, 1.625rem);
-  --text-title-l--line-height: 1.1;
-  --text-title-m: clamp(1.25rem, 1.2rem + 0.19vw, 1.375rem);
-  --text-title-m--line-height: 1.15;
-  --text-title-s: clamp(1.1875rem, 1.12rem + 0.29vw, 1.375rem);
-  --text-title-s--line-height: 1.25;
-  --text-date: clamp(2.5rem, 2.22rem + 1.14vw, 3.25rem);
-  --text-date--line-height: 1;
-  --text-quote: clamp(1.75rem, 1.38rem + 1.52vw, 2.75rem);
-  --text-quote--line-height: 1.25;
-  --text-lead: clamp(1.25rem, 1.16rem + 0.38vw, 1.5rem);
-  --text-lead--line-height: 1.5;
-  --text-body: 1.125rem;
+  /* Display sizes: max px at 1440, fluid down to 390 */
+  --text-display-xl: clamp(2.75rem, 1.93rem + 3.43vw, 5.5rem); /* 88 */
+  --text-display-xl--line-height: 1.02;
+  --text-display-xl--letter-spacing: -0.02em;
+  --text-display-l: clamp(2.25rem, 1.73rem + 2.1vw, 4rem); /* 64 */
+  --text-display-l--line-height: 1.05;
+  --text-display-l--letter-spacing: -0.015em;
+  --text-display-m: clamp(1.875rem, 1.52rem + 1.43vw, 3rem); /* 48 */
+  --text-display-m--line-height: 1.1;
+  --text-display-m--letter-spacing: -0.01em;
+  --text-title-l: clamp(1.5rem, 1.35rem + 0.57vw, 2rem); /* 32 */
+  --text-title-l--line-height: 1.15;
+  --text-title-m: clamp(1.25rem, 1.18rem + 0.29vw, 1.5rem); /* 24 */
+  --text-title-m--line-height: 1.25;
+  --text-title-s: 1.1875rem; /* 19 */
+  --text-title-s--line-height: 1.35;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.29vw, 1.375rem); /* 22 */
+  --text-lead--line-height: 1.55;
+  --text-body: 1.0625rem; /* 17 */
   --text-body--line-height: 1.65;
-  --text-small: 1rem;
-  --text-small--line-height: 1.5;
-  --text-label: 0.875rem;
+  --text-small: 0.9375rem; /* 15 */
+  --text-small--line-height: 1.55;
+  --text-label: 0.8125rem; /* 13 */
   --text-label--line-height: 1.4;
 
   /* ---------- Spacing ---------- */
-  /* Page gutter: 64px at 1440, 20px on phones. Content width 1312px. */
-  --spacing-gutter: clamp(1.25rem, 0.43rem + 3.33vw, 4rem);
-  --spacing-section: clamp(5rem, 3.5rem + 6.1vw, 10rem); /* vertical padding of a section */
-  --spacing-stack: clamp(2.5rem, 1.95rem + 2.29vw, 4.5rem); /* heading → content */
-  --spacing-grid: clamp(1.25rem, 1.02rem + 0.95vw, 2rem); /* gap between columns/tiles */
+  --spacing-gutter: clamp(1.25rem, 0.43rem + 3.33vw, 4rem); /* 20 → 64 */
+  --spacing-section: clamp(4.5rem, 3.2rem + 5.3vw, 8.75rem); /* 72 → 140 */
+  --spacing-stack: clamp(2.25rem, 1.8rem + 1.9vw, 4rem); /* heading → content */
+  --spacing-grid: clamp(1rem, 0.8rem + 0.85vw, 1.75rem); /* gap between cards */
   --container-page: 82rem; /* 1312px */
 
   /* ---------- Shape ---------- */
   --radius-pill: 999px;
+  --radius-card: 1.25rem; /* 20 */
+  --radius-photo: 1.5rem; /* 24 */
 }
 
-/* Archivo's width axis: expanded for headlines, condensed for date numerals. */
+/* Fraunces at display sizes: optical size follows the font size, a touch of softness. */
 @utility font-display {
-  font-family: var(--font-sans);
-  font-stretch: 125%;
-  font-weight: 700;
-}
-/* Serif italic (founder quote): its own, non-preloaded font file. */
-@utility font-serif-italic {
-  font-family: var(--font-newsreader-italic), var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-serif);
+  font-weight: 420;
+  font-optical-sizing: auto;
 }
 /* The rupee sign in the system font (see lib/rupee.tsx). */
 @utility font-rupee {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-@utility font-condensed {
-  font-family: var(--font-sans);
-  font-stretch: 75%;
-  font-weight: 600;
 }
 
 /* Page container: 1312px of content plus the gutter on each side. */
@@ -141,17 +103,17 @@
   padding-inline: var(--spacing-gutter);
 }
 
-/* Hero: slow left-to-right pan of the active slide's photo. */
+/* Hero: slow pan of the active slide's photo. */
 @keyframes hero-pan {
   from {
-    transform: translate3d(-5%, 0, 0);
+    transform: scale(1.08) translate3d(-2.5%, 0, 0);
   }
   to {
-    transform: translate3d(0, 0, 0);
+    transform: scale(1.08) translate3d(2.5%, 0, 0);
   }
 }
 @utility animate-hero-pan {
-  animation: hero-pan 4.5s linear both;
+  animation: hero-pan 6s linear both;
 }
 
 @layer base {
@@ -165,27 +127,36 @@
     }
   }
   body {
-    background-color: var(--color-sage);
+    background-color: var(--color-cream);
     color: var(--color-ink);
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
     -webkit-font-smoothing: antialiased;
   }
-  /* Header is sticky: keep jumped-to section headings clear of it */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* Header is sticky: keep jumped-to sections clear of it */
   [id] {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 6.5rem;
   }
   :focus-visible {
-    outline: 3px solid var(--color-ember);
+    outline: 3px solid var(--color-teal);
     outline-offset: 3px;
   }
-  /* On red and dark bands a red ring disappears: use white or gold there. */
-  [data-band="ember"] :focus-visible {
-    outline-color: var(--color-white);
+  /* On dark teal a teal ring disappears: use sand there. */
+  [data-band="teal"] :focus-visible {
+    outline-color: var(--color-sand);
   }
-  [data-band="forest"] :focus-visible {
-    outline-color: var(--color-gold);
+  /* Light cards inside a teal band (the enquiry form) go back to teal. */
+  [data-band="light"] :focus-visible {
+    outline-color: var(--color-teal);
   }
   @media (prefers-reduced-motion: reduce) {
     *,

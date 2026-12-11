@@ -1,8 +1,9 @@
 import { z } from "zod";
-import { locationOptions, programmeOptions } from "@/content/enquiry";
-import type { LocationId, ProgrammeId } from "@/content/types";
+import { audienceOptions, locationOptions, programmeOptions } from "@/content/enquiry";
+import type { AudienceId, LocationId, ProgrammeId } from "@/content/types";
 
 const programmeValues = programmeOptions.map((o) => o.value) as [ProgrammeId, ...ProgrammeId[]];
+const audienceValues = audienceOptions.map((o) => o.value) as [AudienceId, ...AudienceId[]];
 const locationValues = locationOptions.map((o) => o.value) as [LocationId, ...LocationId[]];
 
 /** Shared by the browser (instant feedback) and the Server Action (the real check). */
@@ -14,6 +15,7 @@ export const enquirySchema = z.object({
     .trim()
     .regex(/^\+?[\d\s()-]{7,20}$/, "Please enter a phone number we can call, like +91 95000 16622."),
   organisation: z.string().trim().max(150, "Please keep this under 150 characters.").optional().default(""),
+  audience: z.enum(audienceValues, "Please tell us who the programme is for."),
   programme: z.enum(programmeValues, "Please choose a programme, or “Not sure yet”."),
   location: z.enum(locationValues, "Please choose a location, or “Not sure”."),
   people: z.preprocess(
@@ -24,6 +26,7 @@ export const enquirySchema = z.object({
       .min(1, "Please enter at least 1 person.")
       .max(5000, "For groups over 5,000, tell us in the message."),
   ),
+  preferredDate: z.string().trim().max(100, "Please keep this under 100 characters.").optional().default(""),
   message: z.string().trim().max(2000, "Please keep the message under 2,000 characters.").optional().default(""),
 });
 

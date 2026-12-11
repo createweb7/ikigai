@@ -1,8 +1,20 @@
 # IKIGAI Training Academy website
 
-The one-page site for IKIGAI Training Academy (Chennai): programmes, upcoming dates,
-Aare Base Camp, the founder, FAQ and one enquiry form. There is no booking and no
-payment: every button scrolls to the enquiry form and pre-selects the programme or place.
+The website of IKIGAI Training Academy (Chennai), an experiential learning and life skills
+academy. Pages:
+
+- **Home** (`/`): hero slider, the four ways of learning, five featured highlights, who we
+  work with, the nine programme areas, IKIGAI Camps, Upcoming, founder, FAQ, enquiry.
+- **Programmes** (`/programmes`): the nine areas, with the 11 programme pages beneath them.
+- **11 programme pages** (`/programmes/<slug>`): one template, content in `content/programmes.ts`.
+- **IKIGAI Camps** (`/camps`) and **Aare Base Camp** (`/camps/aare-base-camp`).
+- **About and the founder** (`/about`).
+
+Gallery and the Programme Calendar come next, after the design is approved.
+
+There is no booking and no payment. Every page ends with the same enquiry form; each
+Enquire button scrolls to it and pre-selects the programme, place or audience. A floating
+WhatsApp button opens a chat with IKIGAI.
 
 - **Framework:** Next.js 16 (App Router, TypeScript), React 19, Tailwind CSS 4.
 - **Enquiries:** a Server Action validates with Zod, checks Cloudflare Turnstile, then
@@ -133,12 +145,20 @@ Everything except Upcoming lives in typed files in `content/`:
 
 | File | What it holds |
 |---|---|
-| `content/site.ts` | Name, email, phone, social links, menu and footer links |
-| `content/home.ts` | Hero slides, intro, Five ways in, nine programme areas, founder, clients |
-| `content/aare.ts` | Aare Base Camp facts, plan, route and camp rule |
-| `content/faq.ts` | FAQ topics and answers |
-| `content/enquiry.ts` | Form options (programmes, locations) and form wording |
+| `content/site.ts` | Name, email, phone, WhatsApp, social links, main menu |
+| `content/home.ts` | Hero and the five highlights, proof points, intro, Upcoming wording, clients |
+| `content/categories.ts` | The nine programme areas (A to I) |
+| `content/programmes.ts` | The 11 programme pages: copy, audiences, outcomes, facts, FAQs, photos, SEO |
+| `content/audiences.ts` | "Who we work with": the five audiences and their programmes |
+| `content/camps.ts` | Camp locations, and the Aare Base Camp page (facts, itinerary, route, FAQs) |
+| `content/founder.ts` | Founder profile and About IKIGAI |
+| `content/faq.ts` | General FAQ topics (programme and camp FAQs live with them) |
+| `content/enquiry.ts` | Form options (audiences, programmes, locations) and form wording |
 | `content/photos.ts` | Every photo used, with its alt text and crop position |
+
+A new programme page: add an entry to `content/programmes.ts` (its slug to
+`ProgrammeSlug` in `content/types.ts` and a label to `programmeLabels` in
+`content/enquiry.ts`). The page, menu, sitemap and form option follow from that.
 
 Rule for all copy: only facts IKIGAI has confirmed. Open questions are collected in
 `docs/launch-checklist.md`, not filled in with guesses.
@@ -158,42 +178,52 @@ To replace or add a photo:
    the photo. Adjust `position` if the crop cuts off faces.
 4. Point the section in `content/*.ts` at it.
 
-Next.js resizes the photos and serves them as AVIF or WebP. If a slide or tile has no
-photo, the design's plain butter-colour tile with the three circles is shown instead.
+Next.js resizes the photos and serves them as AVIF or WebP. Where a page has no suitable
+photo yet, a labelled sand-coloured tile ("Photo to come. …") with the three circles is
+shown instead (`photoNeeded` in `content/programmes.ts`).
 
 ## Project layout
 
 ```
 app/
-  page.tsx                 the one page, sections in order
-  layout.tsx               fonts, metadata, analytics
+  layout.tsx               fonts, root metadata, analytics
   globals.css              design tokens (@theme) and base styles
+  (site)/layout.tsx        header, footer, WhatsApp button, enquiry pre-fill provider
+  (site)/page.tsx          home page
+  (site)/programmes/       index and [slug] (the 11 programme pages)
+  (site)/camps/            directory and [slug] (Aare Base Camp)
+  (site)/about/            About IKIGAI and the founder
   actions/enquiry.ts       Server Action for the form
   api/revalidate/route.ts  Sanity webhook
   studio/[[...tool]]/      embedded Sanity Studio
   sitemap.ts, robots.ts, opengraph-image.jpg, icon.png, apple-icon.png
-  fonts/                   self-hosted Archivo (see its README)
-components/sections/       one component per page section
-components/ui/             logo, section header, Enquire link
-components/enquiry/        pre-fill context shared by every Enquire button
+  fonts/                   self-hosted, trimmed Fraunces (see its README)
+components/home/           home page sections, hero slider, audience tabs, Upcoming
+components/page/           parts shared by inner pages: breadcrumbs, page hero, facts, gallery, FAQ
+components/layout/         header with the Programmes menu, footer, WhatsApp button
+components/enquiry/        the enquiry form and the pre-fill context
+components/faq/            FAQ accordion and topic pills
+components/ui/             logo, buttons, headings, photo tile, Enquire link
 content/                   typed copy and data (fallback for Upcoming)
-lib/                       form schema, Turnstile check, Upcoming query
+lib/                       form schema, Turnstile, Upcoming query, page metadata
 sanity/                    Sanity env and the "programme" schema
 assets/                    approved photos and brand files
-docs/                      design PDFs, content brief, founder profile, checklists
+docs/                      briefs, founder profile, photo inventory, launch checklist
 ```
 
 ## Quality checks done
 
-- **Lighthouse (mobile), on a local production build:** Performance 90, Accessibility 100,
-  Best Practices 100, SEO 100. CLS is about 0, TBT is about 10 ms.
-- **Layout:** checked at 390, 768 and 1440 px against the design PDF, with no
-  horizontal scrolling.
+- **Lighthouse (mobile), local production build, 12 Dec 2026:** Performance 91 to 97,
+  Accessibility, Best Practices and SEO 100 on every page (home, programmes index, a
+  programme page, camps, Aare, about). CLS 0, TBT about 0 ms.
+- **Layout:** checked at 390, 768 and 1440 px, with no horizontal scrolling.
 - **Keyboard and screen readers:** visible focus everywhere; the hero can be paused and
-  moved with the arrow keys; the FAQ uses real buttons with `aria-expanded`; form errors
-  are announced; reduced-motion settings stop the slideshow.
-- **Structured data:** EducationalOrganization, FAQPage, and an Event for each upcoming
-  programme.
+  moved with the arrow keys; the Programmes menu, mobile menu and FAQ use real buttons
+  with `aria-expanded`; audience tabs follow the ARIA tabs pattern; form errors are
+  announced; reduced-motion settings stop the slideshow.
+- **Structured data:** EducationalOrganization, FAQPage and Events on the home page;
+  Service, FAQPage and BreadcrumbList on programme pages; Campground on Aare; Person on About.
+- Unknown programme or camp URLs return a real 404.
 
 ## Known notes
 

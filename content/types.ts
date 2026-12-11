@@ -1,24 +1,37 @@
 import type { StaticImageData } from "next/image";
 
-/** Values of the enquiry form's Programme select. Every Enquire button pre-selects one. */
-export type ProgrammeId =
-  | "aare-camp"
-  | "outbound-3day"
-  | "inbound"
-  | "theatre"
-  | "game-based"
-  | "cash-flow"
-  | "corporate"
-  | "spiritual"
-  | "personal"
-  | "tqm"
-  | "gsa"
-  | "not-sure";
+/** The 11 programme landing pages (final developer brief, Part 1 §2). Each is also its URL slug. */
+export type ProgrammeSlug =
+  | "theatre-based-learning"
+  | "outbound-training-college-students"
+  | "outbound-training-school-students"
+  | "outbound-training-corporates"
+  | "outbound-training-business-groups"
+  | "on-campus-training-schools-colleges"
+  | "emotional-intelligence-training"
+  | "guest-service-associate-training"
+  | "workplace-behaviour-training"
+  | "negotiation-skills-game"
+  | "money-intelligence-cash-flow-game";
+
+/**
+ * Values of the enquiry form's Programme select: the 11 programmes, the camp, and the
+ * umbrella areas that have no page of their own yet.
+ */
+export type ProgrammeId = ProgrammeSlug | "aare-base-camp" | "spiritual" | "personal" | "tqm" | "not-sure";
 
 /** Values of the enquiry form's Location select. */
 export type LocationId = "kodaikanal" | "bengaluru" | "aare" | "premises" | "not-sure";
 
-export type EnquiryPrefill = { programme?: ProgrammeId; location?: LocationId; eventTitle?: string };
+/** Values of the enquiry form's "Who is this for" select. */
+export type AudienceId = "school" | "college" | "corporate" | "business-group" | "hotel" | "individual" | "other";
+
+export type EnquiryPrefill = {
+  programme?: ProgrammeId;
+  location?: LocationId;
+  audience?: AudienceId;
+  eventTitle?: string;
+};
 
 export type Photo = {
   src: StaticImageData;
@@ -28,6 +41,7 @@ export type Photo = {
   position?: string;
 };
 
+/** Categories used to tag dated events in Upcoming. */
 export type ProgrammeCategory = "camping" | "theatre" | "game" | "outbound" | "corporate" | "other";
 
 export type EventStatus = "upcoming" | "postponed" | "cancelled" | "full";
