@@ -79,28 +79,23 @@ export function HeaderClient({ menu }: { menu: MenuCategory[] }) {
   }, [mobileOpen]);
 
   const solid = scrolled || megaOpen || mobileOpen;
-  // On the home page the header floats over the full-screen hero photo until you scroll.
-  const overlay = pathname === "/" && !solid;
 
   return (
     <header
       ref={headerRef}
-      data-band={overlay ? "teal" : undefined}
-      className={`sticky top-0 z-50 transition-colors ${overlay ? "bg-transparent" : solid ? "bg-cream/95 shadow-[0_1px_0_var(--color-rule)] backdrop-blur" : "bg-cream"}`}
+      className={`sticky top-0 z-50 transition-colors ${solid ? "bg-cream/95 shadow-[0_1px_0_var(--color-rule)] backdrop-blur" : "bg-cream"}`}
     >
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-pill focus:bg-teal focus:px-4 focus:py-2 focus:text-white">
         Skip to content
       </a>
       <div className="wrap flex h-[4.75rem] items-center justify-between gap-6 lg:h-[5.5rem]">
         <Link href="/" className="shrink-0" aria-label="IKIGAI Training Academy, home">
-          {/* Both logos are in the page so switching on scroll never waits for a download. */}
-          <Logo tone="white" className={`w-[4.5rem] lg:w-[5.25rem] ${overlay ? "" : "hidden"}`} sizes="84px" preload={pathname === "/"} />
-          <Logo className={`w-[4.5rem] lg:w-[5.25rem] ${overlay ? "hidden" : ""}`} sizes="84px" preload={pathname !== "/"} />
+          <Logo className="w-[4.5rem] lg:w-[5.25rem]" sizes="84px" preload />
         </Link>
 
         {/* Desktop navigation */}
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className={`flex items-center gap-1 font-sans text-small font-medium transition-colors ${overlay ? "text-white" : "text-ink"}`}>
+          <ul className="flex items-center gap-1 font-sans text-small font-medium text-ink">
             {nav.map((item) =>
               item.menu ? (
                 <li key={item.label}>
@@ -110,7 +105,7 @@ export function HeaderClient({ menu }: { menu: MenuCategory[] }) {
                     aria-expanded={megaOpen}
                     aria-controls={panelId}
                     onClick={() => setMegaOpen((o) => !o)}
-                    className={`inline-flex items-center gap-1.5 rounded-pill px-4 py-2.5 transition-colors ${overlay ? "hover:bg-white/15" : "hover:bg-mist"} ${megaOpen || pathname.startsWith("/programmes") ? "bg-mist text-teal" : ""}`}
+                    className={`inline-flex items-center gap-1.5 rounded-pill px-4 py-2.5 transition-colors hover:bg-mist ${megaOpen || pathname.startsWith("/programmes") ? "bg-mist text-teal" : ""}`}
                   >
                     {item.label}
                     <Chevron open={megaOpen} />
@@ -121,7 +116,7 @@ export function HeaderClient({ menu }: { menu: MenuCategory[] }) {
                   <Link
                     href={item.href}
                     aria-current={pathname === item.href ? "page" : undefined}
-                    className={`inline-block rounded-pill px-4 py-2.5 transition-colors ${overlay ? "hover:bg-white/15" : "hover:bg-mist"} ${pathname === item.href || (item.href !== "/" && !item.href.startsWith("/#") && pathname.startsWith(item.href)) ? "bg-mist text-teal" : ""}`}
+                    className={`inline-block rounded-pill px-4 py-2.5 transition-colors hover:bg-mist ${pathname === item.href || (item.href !== "/" && !item.href.startsWith("/#") && pathname.startsWith(item.href)) ? "bg-mist text-teal" : ""}`}
                   >
                     {item.label}
                   </Link>
@@ -132,7 +127,7 @@ export function HeaderClient({ menu }: { menu: MenuCategory[] }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <EnquireLink variant={overlay ? "light" : "primary"} className="!px-5 !py-3">
+          <EnquireLink variant="primary" className="!px-5 !py-3">
             Enquire
           </EnquireLink>
           <button
@@ -140,7 +135,7 @@ export function HeaderClient({ menu }: { menu: MenuCategory[] }) {
             aria-expanded={mobileOpen}
             aria-controls={mobileId}
             onClick={() => setMobileOpen((o) => !o)}
-            className={`inline-flex h-12 items-center gap-2 rounded-pill px-4 font-sans text-small font-semibold ring-1 ring-inset lg:hidden ${overlay ? "bg-teal-deep/40 text-white ring-white/50" : "text-teal ring-teal/30"}`}
+            className="inline-flex h-12 items-center gap-2 rounded-pill px-4 font-sans text-small font-semibold text-teal ring-1 ring-inset ring-teal/30 lg:hidden"
           >
             <span aria-hidden className="relative block h-3 w-4">
               <span className={`absolute left-0 h-0.5 w-4 bg-current transition-transform ${mobileOpen ? "top-[5px] rotate-45" : "top-0"}`} />

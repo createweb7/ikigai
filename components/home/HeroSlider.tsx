@@ -93,8 +93,8 @@ export function HeroSlider({ slides, children }: { slides: HeroSlide[]; children
       aria-label="Featured highlights"
       onKeyDown={onKeyDown}
       data-band="teal"
-      // Pulled up under the transparent header, so the photo fills the whole first screen.
-      className="relative -mt-[4.75rem] flex min-h-[max(40rem,100svh)] flex-col overflow-hidden bg-teal-deep text-white lg:-mt-[5.5rem] lg:min-h-[max(40rem,min(100svh,64rem))]"
+      // Fills the rest of the first screen under the cream header (4.75rem, 5.5rem on desktop).
+      className="relative flex min-h-[max(36rem,calc(100svh-4.75rem))] flex-col overflow-hidden bg-teal-deep text-white lg:min-h-[max(36rem,min(calc(100svh-5.5rem),58rem))]"
     >
       {/* Slides */}
       <div ref={viewportRef} className="absolute inset-0 overflow-hidden">
@@ -138,7 +138,7 @@ export function HeroSlider({ slides, children }: { slides: HeroSlide[]; children
         </div>
       </div>
 
-      <div className="wrap relative flex flex-1 flex-col justify-end gap-12 pb-24 pt-32 lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:pt-40">
+      <div className="wrap relative flex flex-1 flex-col justify-end gap-12 pb-24 pt-20 lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:pt-24">
         <div className="max-w-[46rem]">{children}</div>
 
         {/* The highlight shown, linking to its page, and the slide controls */}
