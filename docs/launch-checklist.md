@@ -24,8 +24,8 @@ Each item says where to change it once the answer is known.
 | How fast IKIGAI replies to enquiries (brief §9) | "We reply by email." No time is promised. | `content/faq.ts`, `content/enquiry.ts` |
 | Certificates, cancellation and refund policy | Not mentioned | `content/faq.ts` |
 | Real programme dates | None. Upcoming says "No public dates are announced right now." | Sanity Studio at `/studio` (or `content/upcoming.ts`) |
-| Official email. The site uses the founder's Gmail. | suresh260377@gmail.com | `content/site.ts`, and `ENQUIRY_TO_EMAIL` |
-| Postal address. Only "Chennai" is used. | Chennai | `content/site.ts`, `components/JsonLd.tsx` |
+| Official email. The site uses the founder's Gmail. **The Theatre and Cash Flow page documents (18 Dec 2026) give ikigaisuresh@gmail.com instead: which one?** | suresh260377@gmail.com (no email on the two programme pages) | `content/site.ts`, and `ENQUIRY_TO_EMAIL` |
+| Postal address. The Theatre and Cash Flow documents give the training space: 37A, Old No. 31/1, Puliyur 2nd Main Road, Kodambakkam. May it also go in the footer and structured data? | On the Theatre and Cash Flow pages only ("Where it happens") | `content/site.ts` → `trainingSpace`, `components/JsonLd.tsx` |
 | LinkedIn: the founder's personal profile is linked. Is there a company page? | Founder's profile | `content/site.ts` |
 
 ## 3. Approvals

@@ -3,6 +3,7 @@
 // phrased for visitors without changing the facts. Anything still to be confirmed is listed in
 // docs/launch-checklist.md. Do not add durations, fees, venues or outcomes the brief does not give.
 import { photos } from "./photos";
+import { site } from "./site";
 import type { AudienceId, FaqItem, LocationId, Photo, ProgrammeSlug } from "./types";
 
 export type Programme = {
@@ -11,12 +12,25 @@ export type Programme = {
   title: string;
   /** Shorter name for menus and cards */
   shortTitle: string;
+  /** One line under the title in the programme list (client's list of the 11, 18 Dec 2026). */
+  descriptor: string;
   /** Umbrella area (one of the nine), see content/categories.ts */
   category: CategoryId;
   promise: string;
   intro: string;
-  audiences: string[];
+  /** Who it is for: a plain line, or a title with a sentence (the detailed client pages). */
+  audiences: (string | { title: string; text: string })[];
   outcomes: string[];
+  /** Overrides "Learning outcomes / What participants take back". */
+  outcomesLabel?: { eyebrow: string; heading: [string, string] };
+  outcomesNote?: string;
+  /** The rest of the pages are optional: only the programmes with a detailed client page have them. */
+  overview?: { heading: [string, string]; paragraphs: string[] };
+  benefits?: { title: string; text: string }[];
+  stories?: { eyebrow: string; heading: [string, string]; paragraphs: string[] }[];
+  venues?: { title: string; text: string }[];
+  /** Space and timing a host venue must provide. */
+  requirements?: string[];
   /** Key facts shown under the hero. Only what the brief states. */
   facts: { label: string; value: string }[];
   faqs: FaqItem[];
@@ -40,59 +54,112 @@ export type CategoryId =
   | "tqm"
   | "gsa";
 
+const trainingSpaceAddress = site.trainingSpace.address;
+
 export const programmes: Programme[] = [
   {
+    // Rebuilt 18 Dec 2026 from IKIGAI_Theatre_Based_Learning_Landing_Page.docx (the client's
+    // detailed page). Playback Theatre and the voluntary-sharing answer come from the final brief.
     slug: "theatre-based-learning",
     number: "01",
     title: "Theatre-Based Learning",
     shortTitle: "Theatre-Based Learning",
+    descriptor: "Playback Theatre and experiential theatre",
     category: "theatre",
-    promise: "Experience stories. Explore perspectives. Build human connection.",
+    promise: "Build people. Build teams. Build a stronger organisation.",
     intro:
-      "IKIGAI uses theatre-based learning to create participative experiences that encourage listening, expression, empathy, reflection and connection. Through Playback Theatre, improvisation and other experiential theatre methods, participants explore human experiences and different perspectives in a supportive learning environment.",
+      "A 2-day experiential workshop for corporates and students. Through theatre games, role plays, real-life workplace scenarios and creative group activities, participants learn to understand themselves, communicate effectively, collaborate better and respond confidently to workplace challenges.",
+    overview: {
+      heading: ["Unlock human potential through", "the power of theatre"],
+      paragraphs: [
+        "Theatre-Based Learning is a powerful, activity-based workshop that uses the tools and practices of theatre to develop essential workplace skills. It helps strengthen workplace relationships and build emotionally intelligent teams.",
+        "At IKIGAI, we believe that people learn best when they experience, participate and reflect. This workshop transforms learning into an engaging and memorable experience.",
+      ],
+    },
     audiences: [
-      "Schools and colleges",
-      "Corporate teams and organisations",
-      "Educators, facilitators and community groups",
-      "Public workshop participants",
+      { title: "Corporate teams", text: "Improve collaboration, communication and interpersonal relationships." },
+      { title: "Leadership development", text: "Develop empathy, confidence, communication and people-management abilities." },
+      { title: "Employee engagement", text: "Create stronger connections, encourage participation and improve team interactions." },
+      { title: "Organisational culture building", text: "Promote trust, openness, collaboration and a positive workplace environment." },
     ],
+    outcomesLabel: { eyebrow: "Workshop highlights", heading: ["What happens in", "the room"] },
     outcomes: [
-      "Self-awareness and reflection",
-      "Empathy and perspective-taking",
-      "Active listening and expression",
-      "Interpersonal connection and communication",
+      "Theatre games and role plays",
+      "Real-life workplace scenarios",
+      "Group activities and creative exercises",
+      "Guided reflection and actionable insights",
+    ],
+    outcomesNote:
+      "Participants don't just listen to concepts. They actively participate, experiment, collaborate and discover practical ways to apply their learning in the workplace.",
+    benefits: [
+      { title: "Build emotional intelligence", text: "Develop greater self-awareness, empathy and the ability to understand and manage emotions. Strengthen interpersonal relationships and workplace connections." },
+      { title: "Enhance communication", text: "Improve verbal and non-verbal communication, active listening and the ability to express ideas clearly and confidently." },
+      { title: "Boost creativity and problem solving", text: "Think differently, explore new perspectives, adapt to situations and respond creatively to real-time challenges." },
+      { title: "Strengthen team spirit", text: "Build trust, collaboration and shared ownership through activities that encourage people to work together towards common goals." },
+      { title: "Build confidence and presence", text: "Overcome inhibitions, express yourself effectively and develop confidence in interacting with others." },
+      { title: "Improve self-awareness and wellbeing", text: "Recognise emotions, manage stress and develop a positive approach towards yourself and others." },
+    ],
+    stories: [
+      {
+        eyebrow: "Why theatre-based learning?",
+        heading: ["People don't just learn about teamwork.", "They experience it."],
+        paragraphs: [
+          "Traditional training often focuses on explaining concepts. Theatre-Based Learning creates opportunities for participants to experience those concepts.",
+          "By using movement, expression, improvisation, role play and group interaction, participants explore different perspectives and discover their own strengths and areas for improvement.",
+          "It creates a safe and engaging learning environment where people can experiment, express themselves and learn from one another.",
+        ],
+      },
     ],
     facts: [
-      { label: "Methods", value: "Playback Theatre, improvisation, experiential theatre" },
-      { label: "Delivery", value: "On your campus or at a venue, as a workshop or performance" },
-      { label: "Duration", value: "A two-day format has been proposed; confirmed for each booking" },
+      { label: "Duration", value: "2 consecutive days" },
+      { label: "Timings", value: "9:00 AM – 5:00 PM" },
+      { label: "Batch size", value: "20–30 participants" },
+      { label: "Where", value: "At IKIGAI, Kodambakkam, or your office" },
+    ],
+    venues: [
+      { title: "At IKIGAI, our training space", text: trainingSpaceAddress },
+      { title: "At your office", text: "We bring the Theatre-Based Learning experience directly to your organisation's premises." },
+    ],
+    requirements: [
+      "Minimum open space: 15 ft × 20 ft (20 ft × 20 ft is ideal).",
+      "The space should be free of furniture, tables and chairs, to allow movement and group activities.",
+      "Training hours: 9:00 AM to 5:00 PM, on two consecutive days.",
+      "Ideal batch size: 20–30 participants.",
     ],
     faqs: [
+      { q: "What is Theatre-Based Learning?", a: "Theatre-Based Learning is an experiential training approach that uses theatre techniques such as games, role plays, improvisation and creative activities to develop interpersonal, behavioural and workplace skills." },
+      { q: "Is this a theatre or acting training programme?", a: "No. This is not a professional acting course. Theatre techniques are used as tools for personal development, communication, emotional intelligence and team building." },
+      { q: "Who can participate in this workshop?", a: "The programme is designed for corporate employees, team leaders, managers, supervisors and leadership teams. It is suitable for participants across different departments and experience levels." },
+      { q: "What is the duration of the programme?", a: "The programme is conducted over two consecutive days, from 9:00 AM to 5:00 PM each day, providing time for activities, group interaction, reflection and learning." },
+      { q: "Do participants need previous theatre or acting experience?", a: "Not at all. No prior theatre experience or acting skills are required. All activities are designed to encourage participation at an individual comfort level." },
+      { q: "What skills will participants develop?", a: "Participants work on emotional intelligence, communication, active listening, creativity, problem-solving, confidence, self-awareness, empathy and teamwork." },
+      { q: "How is this different from conventional corporate training?", a: "Instead of relying primarily on lectures and presentations, this workshop involves participants in interactive experiences. They learn by doing, observing, reflecting and collaborating." },
+      { q: "Can the workshop be conducted at our company premises?", a: "Yes. IKIGAI conducts the workshop at its training space in Kodambakkam, Chennai, or at your office premises, depending on your preference." },
+      { q: "What space do we need at our office?", a: "An open space of at least 15 ft × 20 ft (20 ft × 20 ft is ideal), free of furniture, tables and chairs so that participants can move and work in groups." },
+      { q: "Is the programme suitable for leadership development?", a: "Yes. Theatre-based activities provide opportunities to explore communication, empathy, decision-making, confidence and team interactions, making the programme relevant to leadership development." },
+      { q: "How many employees can participate?", a: "We recommend 20 to 30 participants per batch to ensure meaningful interaction, active participation and an effective learning experience for everyone." },
+      { q: "Can the workshop be customised for our organisation?", a: "Yes. The workshop can be customised to suit your organisation's objectives, employee profile and specific training requirements." },
       { q: "What is Playback Theatre?", a: "Playback Theatre is an improvisational theatre form in which people share experiences and performers bring those stories to life spontaneously." },
-      { q: "Do participants need acting experience?", a: "No prior acting experience is required for a participant workshop, unless a specific programme says otherwise." },
-      { q: "Who can attend?", a: "Corporates, schools, colleges, educators, teams and public participants." },
-      { q: "Is it a performance or training?", a: "It can be a facilitated theatre experience, a learning workshop or a performance, depending on the programme." },
-      { q: "How long is the programme?", a: "Duration depends on the selected format. A two-day format has been proposed; the final schedule is confirmed for each booking." },
-      { q: "Can it be conducted on our campus?", a: "Yes, subject to venue suitability and planning." },
-      { q: "Can individuals join?", a: "Yes, when a public workshop is listed in Upcoming programmes." },
       { q: "Must participants share personal stories?", a: "No. Sharing is voluntary, and the facilitator explains participation boundaries at the start." },
+      { q: "How can we book a workshop?", a: "Send an enquiry with the form on this page, or call Suresh Ramakrishnan on 95000 16622, to discuss your requirements and schedule a programme." },
     ],
     hero: photos.theatreStage,
     gallery: [photos.auditoriumAudience, photos.classroom],
     photoNeeded: "A photo of a Playback Theatre session",
-    related: ["on-campus-training-schools-colleges", "emotional-intelligence-training", "negotiation-skills-game"],
+    related: ["emotional-intelligence-training", "workplace-behaviour-training", "on-campus-training-schools-colleges"],
     seo: {
-      title: "Theatre-Based Learning and Playback Theatre",
+      title: "Theatre-Based Learning for Corporates in Chennai",
       description:
-        "Playback Theatre, improvisation and experiential theatre workshops in Chennai for schools, colleges, corporate teams and public participants. Build empathy, listening and connection.",
+        "Transform your teams through IKIGAI's 2-day Theatre-Based Learning workshop. Build emotional intelligence, communication, creativity and teamwork.",
     },
-    enquiry: {},
+    enquiry: { audience: "corporate" },
   },
   {
     slug: "outbound-training-college-students",
     number: "02",
     title: "Outbound Training Camps for College Students",
     shortTitle: "College outbound camps",
+    descriptor: "Residential and non-residential college programmes",
     category: "inbound-outbound",
     promise: "Discover yourself. Develop your potential.",
     intro:
@@ -135,6 +202,7 @@ export const programmes: Programme[] = [
     number: "03",
     title: "Outbound Training Camps for School Students",
     shortTitle: "School camps",
+    descriptor: "Age-appropriate school camps",
     category: "inbound-outbound",
     promise: "Learn. Explore. Grow together.",
     intro:
@@ -177,6 +245,7 @@ export const programmes: Programme[] = [
     number: "04",
     title: "Outbound Training for Corporates",
     shortTitle: "Corporate outbound training",
+    descriptor: "Corporate team and leadership programmes",
     category: "inbound-outbound",
     promise: "Build stronger teams through shared experiences.",
     intro:
@@ -205,7 +274,7 @@ export const programmes: Programme[] = [
       { q: "How do we request a proposal?", a: "Share the participant count, objectives, preferred dates, duration and location through the enquiry form." },
     ],
     hero: photos.trekker,
-    gallery: [photos.valley, photos.campfire, photos.boardroomSession],
+    gallery: [photos.outboundHillGroup, photos.outboundRope, photos.campfire, photos.valley],
     photoNeeded: "A photo from a corporate outbound programme",
     related: ["emotional-intelligence-training", "workplace-behaviour-training", "outbound-training-business-groups"],
     seo: {
@@ -220,6 +289,7 @@ export const programmes: Programme[] = [
     number: "05",
     title: "Outbound Training for Business Groups",
     shortTitle: "Business groups: BNI, Rotary",
+    descriptor: "BNI, Rotary Clubs and professional associations",
     category: "inbound-outbound",
     promise: "Strengthen fellowship. Build meaningful connections.",
     intro:
@@ -252,7 +322,7 @@ export const programmes: Programme[] = [
       { q: "How do we book?", a: "Share your group name, participant count, preferred date, location and objectives through the enquiry form." },
     ],
     hero: photos.campusHills,
-    gallery: [photos.roadsideGroup, photos.campfire, photos.aareHills],
+    gallery: [photos.outboundKayak, photos.roadsideGroup, photos.campfire, photos.aareHills],
     photoNeeded: "A photo from a BNI, Rotary or association programme",
     related: ["outbound-training-corporates", "negotiation-skills-game", "money-intelligence-cash-flow-game"],
     seo: {
@@ -267,6 +337,7 @@ export const programmes: Programme[] = [
     number: "06",
     title: "On-Campus Inbound Training for Schools & Colleges",
     shortTitle: "On-campus training",
+    descriptor: "Life skills, student development and campus readiness",
     category: "inbound-outbound",
     promise: "Essential life skills for learning, life and work.",
     intro:
@@ -300,7 +371,7 @@ export const programmes: Programme[] = [
       { q: "How can we invite IKIGAI?", a: "Use the enquiry form or WhatsApp to discuss the programme." },
     ],
     hero: photos.classroom,
-    gallery: [photos.auditoriumWide, photos.auditoriumAudience, photos.theatreStage],
+    gallery: [photos.collegePodium, photos.collegeHall, photos.auditoriumWide, photos.auditoriumAudience],
     related: ["outbound-training-college-students", "outbound-training-school-students", "theatre-based-learning"],
     seo: {
       title: "On-Campus Life Skills Training for Schools and Colleges",
@@ -314,6 +385,7 @@ export const programmes: Programme[] = [
     number: "07",
     title: "Corporate Training – Emotional Intelligence",
     shortTitle: "Emotional Intelligence",
+    descriptor: "Emotional intelligence and self-awareness at work",
     category: "corporate-industry",
     promise: "Understand yourself. Work better with others.",
     intro:
@@ -342,7 +414,7 @@ export const programmes: Programme[] = [
       { q: "How do we request a proposal?", a: "Share the participant profile, expected outcomes, preferred duration and location." },
     ],
     hero: photos.eiSession,
-    gallery: [photos.boardroomSession, photos.meetingPanorama],
+    gallery: [photos.corporateTable, photos.corporateBoardroomWide, photos.meetingPanorama],
     related: ["workplace-behaviour-training", "outbound-training-corporates", "theatre-based-learning"],
     seo: {
       title: "Emotional Intelligence Training for Corporates",
@@ -356,6 +428,7 @@ export const programmes: Programme[] = [
     number: "08",
     title: "Guest Service Associate (GSA) Training",
     shortTitle: "Guest Service Associate (GSA)",
+    descriptor: "Hotels, resorts and hospitality teams",
     category: "gsa",
     promise: "Create better guest experiences.",
     intro:
@@ -384,7 +457,7 @@ export const programmes: Programme[] = [
       { q: "How can we arrange GSA training?", a: "Share the property type, participant count, roles, training objectives and preferred dates." },
     ],
     hero: photos.gsaCircle,
-    gallery: [photos.gsaActivity, photos.gsaCups, photos.gsaPartner],
+    gallery: [photos.gsaTeam, photos.gsaActivity, photos.gsaCups, photos.gsaPartner],
     related: ["workplace-behaviour-training", "emotional-intelligence-training", "on-campus-training-schools-colleges"],
     seo: {
       title: "Guest Service Associate (GSA) Training for Hotels and Resorts",
@@ -398,6 +471,7 @@ export const programmes: Programme[] = [
     number: "09",
     title: "Workplace Behaviour & Professional Effectiveness",
     shortTitle: "Workplace behaviour",
+    descriptor: "Employees, technicians, supervisors and operational teams",
     category: "corporate-industry",
     promise: "Build the behaviours that strengthen workplace performance.",
     intro:
@@ -432,7 +506,7 @@ export const programmes: Programme[] = [
       { q: "How do we request a proposal?", a: "Share the roles, participant count, key workplace challenges, language and preferred dates." },
     ],
     hero: photos.boardroomSession,
-    gallery: [photos.gsaCups, photos.gsaPartner, photos.meetingPanorama],
+    gallery: [photos.corporateFloor, photos.boardroom, photos.gsaCups, photos.gsaPartner],
     related: ["emotional-intelligence-training", "guest-service-associate-training", "outbound-training-corporates"],
     seo: {
       title: "Workplace Behaviour and Professional Effectiveness Training",
@@ -446,6 +520,7 @@ export const programmes: Programme[] = [
     number: "10",
     title: "Game-Based Learning – Negotiation Skills",
     shortTitle: "Negotiation Game",
+    descriptor: "Negotiation, communication and conflict management",
     category: "game-based",
     promise: "Learn to negotiate through play and practice.",
     intro:
@@ -489,44 +564,94 @@ export const programmes: Programme[] = [
     enquiry: {},
   },
   {
+    // Rebuilt 18 Dec 2026 from IKIGAI_Cash_Flow_Game_Landing_Page.docx (the client's detailed
+    // page). The "not advice" and "no guarantee" answers come from the final brief.
     slug: "money-intelligence-cash-flow-game",
     number: "11",
     title: "Game-Based Learning – Money Intelligence",
     shortTitle: "Money Intelligence: Cash Flow Game",
+    descriptor: "Cash Flow Game and financial awareness",
     category: "game-based",
-    promise: "Experience money decisions. Build financial awareness.",
+    promise: "One game. Six players. A new perspective on money.",
     intro:
-      "The Cash Flow Game is an interactive learning simulation that gives participants opportunities to explore money choices, income, expenses, assets, liabilities and financial decision-making in a game environment. The focus is on financial awareness and learning through experience.",
-    audiences: ["College students and young adults", "Entrepreneurs and professionals", "Corporate groups", "Individuals joining public sessions"],
+      "The IKIGAI Cash Flow Game is an engaging, hands-on board game that challenges participants to rethink money, income, expenses, assets, liabilities and financial choices.",
+    overview: {
+      heading: ["A financial learning experience", "for teams"],
+      paragraphs: [
+        "Through a practical game-based experience, players make financial decisions, explore opportunities and experience how choices can influence their financial position. The game creates an interactive setting to discuss money habits, investment thinking, passive income and the idea of working towards financial freedom.",
+        "It is a learning experience for people who want to become more aware of how they think about and manage money, whether they are students, employees, entrepreneurs or members of business and service organisations.",
+      ],
+    },
+    audiences: [
+      { title: "Senior school students", text: "An engaging way to introduce money concepts and encourage thoughtful conversations about financial choices." },
+      { title: "College students", text: "Build financial awareness before entering the workforce and making independent financial decisions." },
+      { title: "Employees", text: "Explore money mindset, cash flow, assets, liabilities and financial decision-making beyond the monthly salary." },
+      { title: "Entrepreneurs and business owners", text: "Use the game as a conversation starter around cash flow, opportunities and financial choices." },
+      { title: "BNI and business networking groups", text: "Bring members together for an interactive learning experience and shared discussion about money." },
+      { title: "Rotary clubs and community groups", text: "Offer members an engaging group activity centred on financial awareness and learning." },
+    ],
+    outcomesLabel: { eyebrow: "What you will experience", heading: ["What players", "take away"] },
     outcomes: [
-      "Understanding income and expenses",
-      "Exploring assets and liabilities",
-      "Financial awareness and decision-making",
-      "Thinking about multiple income sources",
-      "Reflecting on money habits and choices",
+      "Understand cash flow and money mindset",
+      "Differentiate assets from liabilities",
+      "Explore investment and financial decision-making",
+      "Discover the power of passive income",
+      "Think beyond the monthly pay cheque towards financial freedom",
+    ],
+    outcomesNote:
+      "The game is played in a group of exactly six participants. Participants are advised to play at least 10 times to gain the full benefit and deepen their understanding through repeated decisions and reflection.",
+    stories: [
+      {
+        eyebrow: "Why play more than once?",
+        heading: ["The learning value", "builds through repetition."],
+        paragraphs: [
+          "Playing at least 10 times is recommended to help participants become more familiar with the game, revisit their decisions and gain a fuller experience of its financial learning concepts.",
+          "Each play gives participants another opportunity to think through choices and reflect on their approach.",
+        ],
+      },
+      {
+        eyebrow: "For organisations",
+        heading: ["A learning experience", "for your people."],
+        paragraphs: [
+          "Companies can organise Cash Flow Game sessions for their employees as part of employee engagement, learning and development initiatives. Schools and colleges can also encourage their teaching and non-teaching staff to take part as a financial learning activity.",
+          "The game is arranged for groups of six. Organisations that wish to involve more people can plan multiple groups or sessions, subject to scheduling.",
+        ],
+      },
     ],
     facts: [
-      { label: "Format", value: "A facilitated board-game simulation" },
-      { label: "Experience needed", value: "No financial expertise for an introductory session" },
-      { label: "Sessions", value: "Public sessions and private sessions for organisations" },
+      { label: "Players per game", value: "Exactly 6" },
+      { label: "Recommended practice", value: "Play 10 or more times" },
+      { label: "Larger groups", value: "Several groups of six, or separate sessions" },
+      { label: "Where", value: "At IKIGAI, Kodambakkam, or your premises" },
+    ],
+    venues: [
+      { title: "At IKIGAI, our training space", text: trainingSpaceAddress },
+      { title: "At your organisation", text: "Companies, schools, colleges, business groups and clubs can enquire about arranging the game at their own premises." },
     ],
     faqs: [
-      { q: "What is the Cash Flow Game?", a: "An interactive financial learning simulation in which participants make decisions in game-based money and life scenarios." },
-      { q: "Do I need financial knowledge?", a: "No prior financial expertise is required for a facilitated introductory session." },
-      { q: "Is it financial or investment advice?", a: "No. It is a learning experience, not personal investment advice." },
-      { q: "Who can participate?", a: "Individuals, students, entrepreneurs, professionals and corporate groups, depending on the session design." },
-      { q: "How long does it take?", a: "Duration depends on group size and facilitation format, and is given for each event." },
-      { q: "Can an organisation book a private session?", a: "Yes. Organisations and institutions can enquire about customised sessions." },
+      { q: "What is the IKIGAI Cash Flow Game?", a: "It is an engaging, hands-on financial learning board game that helps participants explore money mindset, cash flow, income, expenses, assets, liabilities, investment choices and passive income through gameplay." },
+      { q: "How many people can play the game at a time?", a: "Each game is designed for exactly six players. The minimum and maximum number of participants for one game is six." },
+      { q: "Can more than six people from our organisation participate?", a: "Yes. Larger groups can be accommodated by arranging multiple groups of six or planning separate sessions. Contact IKIGAI to discuss the number of participants and scheduling." },
+      { q: "Who can play the Cash Flow Game?", a: "Senior school students, college students, employees, entrepreneurs, business owners and members of groups such as BNI, Rotary clubs and other business or community organisations." },
+      { q: "Is the game suitable for students?", a: "Yes. Senior school and college students can use the game as an interactive introduction to financial concepts and money-related decision-making." },
+      { q: "Is any prior financial knowledge required?", a: "No specialist financial knowledge is required. The game is intended to make financial concepts approachable through participation and discussion." },
+      { q: "How many times should a person play the game?", a: "Participants are encouraged to play at least 10 times to gain the full benefit of the learning experience. Repeated play gives them opportunities to revisit decisions, notice different possibilities and deepen their understanding." },
+      { q: "Can companies organise the game for their employees?", a: "Yes. Companies can arrange sessions for employees as part of employee engagement, learning and development initiatives. Each game is played by a group of six." },
+      { q: "Can schools and colleges arrange the game for their staff?", a: "Yes. Schools and colleges can encourage their teaching and non-teaching staff to participate. They can plan groups of six and arrange multiple sessions if more staff members wish to play." },
+      { q: "Can BNI members or Rotary clubs organise a session?", a: "Yes. BNI groups, Rotary clubs and other business or community groups can organise the game as an interactive financial learning experience for their members." },
+      { q: "Where is the game conducted?", a: "At IKIGAI's training space in Kodambakkam, Chennai, or organisations can enquire about hosting it at their own premises." },
       { q: "Can I join individually?", a: "Yes, when public session dates are listed in Upcoming programmes." },
-      { q: "Will the game guarantee financial success?", a: "No. It is an educational simulation that encourages financial awareness and reflection; it does not guarantee financial outcomes." },
+      { q: "Is it financial or investment advice?", a: "No. It is a learning experience, not personal investment advice." },
+      { q: "Will the game guarantee financial success?", a: "No. It is an educational game that encourages financial awareness and reflection; it does not guarantee financial outcomes." },
+      { q: "How can we arrange a session?", a: "Send an enquiry with the form on this page, or call Suresh Ramakrishnan on 95000 16622, to discuss your group size, venue and preferred schedule." },
     ],
-    hero: photos.cashFlow,
-    gallery: [],
+    hero: photos.cashFlowTable,
+    gallery: [photos.cashFlowFacilitator, photos.cashFlowMixed, photos.cashFlowBoard, photos.cashFlow],
     related: ["negotiation-skills-game", "outbound-training-business-groups", "on-campus-training-schools-colleges"],
     seo: {
-      title: "Money Intelligence: The Cash Flow Game",
+      title: "Cash Flow Game: Financial Learning Game for Students and Corporates",
       description:
-        "Play the Cash Flow Game with IKIGAI in Chennai: an interactive simulation to explore income, expenses, assets, liabilities and money decisions. Public and private sessions.",
+        "Experience IKIGAI's Cash Flow Game, a hands-on financial learning board game for groups of six. Ideal for students, employees, entrepreneurs, BNI and Rotary groups.",
     },
     enquiry: {},
   },

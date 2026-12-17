@@ -37,6 +37,20 @@ import trekStream from "@/assets/photos/trek-stream-crossing.jpg";
 import collegeCircle from "@/assets/photos/college-camp-circle.jpg";
 import collegeCircleWide from "@/assets/photos/college-camp-circle-wide.jpg";
 import boardroomSession from "@/assets/photos/corporate-boardroom-session.jpg";
+// Added 18 Dec 2026 from ~/Downloads/files (IKIGAI's own photos)
+import cashFlowTable from "@/assets/photos/cash-flow-game-table.jpg";
+import cashFlowFacilitator from "@/assets/photos/cash-flow-game-facilitator.jpg";
+import cashFlowMixed from "@/assets/photos/cash-flow-game-mixed-group.jpg";
+import cashFlowBoard from "@/assets/photos/cash-flow-game-board-play.jpg";
+import corporateTable from "@/assets/photos/corporate-table-activity.jpg";
+import corporateFloor from "@/assets/photos/corporate-floor-session.jpg";
+import corporateBoardroomWide from "@/assets/photos/corporate-boardroom-wide.jpg";
+import collegePodium from "@/assets/photos/college-talk-podium.jpg";
+import collegeHall from "@/assets/photos/college-hall-students.jpg";
+import gsaTeam from "@/assets/photos/gsa-team-group.jpg";
+import outboundHillGroup from "@/assets/photos/outbound-group-hill.jpg";
+import outboundKayak from "@/assets/photos/outbound-kayak-group.jpg";
+import outboundRope from "@/assets/photos/outbound-rope-waterfall.jpg";
 
 export const photos = {
   outboundGroupRock: {
@@ -199,6 +213,71 @@ export const photos = {
     src: boardroomSession,
     alt: "Employees seated around a boardroom table listening to a trainer during a corporate session",
     position: "50% 50%",
+  },
+  cashFlowTable: {
+    src: cashFlowTable,
+    alt: "Six players seated around the Cash Flow board game, cards and play money spread across the table",
+    position: "50% 50%",
+  },
+  cashFlowFacilitator: {
+    src: cashFlowFacilitator,
+    alt: "A facilitator standing at the head of the table, explaining the Cash Flow Game to the players",
+    position: "50% 40%",
+  },
+  cashFlowMixed: {
+    src: cashFlowMixed,
+    alt: "Students and adults playing the Cash Flow Game together at one table",
+    position: "50% 55%",
+  },
+  cashFlowBoard: {
+    src: cashFlowBoard,
+    alt: "Players leaning in over the Cash Flow board, one reaching across with a card",
+    position: "50% 55%",
+  },
+  corporateTable: {
+    src: corporateTable,
+    alt: "Employees working together on a hands-on table activity during a corporate training session",
+    position: "50% 45%",
+  },
+  corporateFloor: {
+    src: corporateFloor,
+    alt: "A trainer speaking to a corporate group gathered in an open office space",
+    position: "50% 45%",
+  },
+  corporateBoardroomWide: {
+    src: corporateBoardroomWide,
+    alt: "A corporate team seated around a long boardroom table, with the trainer at the far end beside the screen",
+    position: "50% 50%",
+  },
+  collegePodium: {
+    src: collegePodium,
+    alt: "Suresh Ramakrishnan speaking at a podium during a programme at a women's college in Chennai",
+    position: "60% 35%",
+  },
+  collegeHall: {
+    src: collegeHall,
+    alt: "College students seated in a hall facing the stage during an on-campus programme",
+    position: "50% 50%",
+  },
+  gsaTeam: {
+    src: gsaTeam,
+    alt: "A hotel team in uniform posing together with thumbs up at the end of a Guest Service Associate training",
+    position: "50% 55%",
+  },
+  outboundHillGroup: {
+    src: outboundHillGroup,
+    alt: "A large group standing together on a field at an outdoor camp, a wooded hill rising behind them",
+    position: "50% 60%",
+  },
+  outboundKayak: {
+    src: outboundKayak,
+    alt: "A group selfie at an outdoor camp, participants holding kayak paddles beside the kayaks",
+    position: "40% 55%",
+  },
+  outboundRope: {
+    src: outboundRope,
+    alt: "A participant climbing a rock face beside a waterfall with a rope, guided by an instructor",
+    position: "45% 50%",
   },
 } satisfies Record<string, Photo>;
 

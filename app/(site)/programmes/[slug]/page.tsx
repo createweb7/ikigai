@@ -4,11 +4,14 @@ import { EnquirySection } from "@/components/enquiry/EnquirySection";
 import { orgId, Script } from "@/components/JsonLd";
 import { Breadcrumbs, Facts, PageFaq, PageGallery, PageHero, WhatsAppLink } from "@/components/page/parts";
 import { EnquireLink } from "@/components/ui/EnquireLink";
-import { Accent, ArrowRight, Check, Eyebrow, PhotoTile } from "@/components/ui/primitives";
+import { Accent, ArrowRight, Check, CircleMotif, Eyebrow, PhotoTile } from "@/components/ui/primitives";
 import { getCategory } from "@/content/categories";
 import { enquireLabel, getProgramme, method, programmes } from "@/content/programmes";
 import { pageMetadata } from "@/lib/metadata";
 import { siteUrl } from "@/lib/site-url";
+import type { Programme } from "@/content/programmes";
+
+const audienceTitle = (a: Programme["audiences"][number]) => (typeof a === "string" ? a : a.title);
 
 // The whole page is static. An unknown slug then renders in full before the response starts,
 // so notFound() can send a real 404 instead of a 200 shell.
@@ -43,7 +46,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
     url: new URL(`/programmes/${p.slug}`, siteUrl()).toString(),
     provider: { "@id": orgId() },
     areaServed: { "@type": "Country", name: "India" },
-    audience: p.audiences.map((a) => ({ "@type": "Audience", audienceType: a })),
+    audience: p.audiences.map((a) => ({ "@type": "Audience", audienceType: audienceTitle(a) })),
   };
 
   return (
@@ -79,6 +82,26 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
 
       <Facts items={p.facts} label={`${p.shortTitle}: key facts`} />
 
+      {p.overview ? (
+        <section aria-labelledby="overview-heading" className="pt-section">
+          <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-5">
+              <Eyebrow>Programme overview</Eyebrow>
+              <h2 id="overview-heading" className="mt-5 font-display text-display-m text-teal">
+                {p.overview.heading[0]} <Accent>{p.overview.heading[1]}</Accent>
+              </h2>
+            </div>
+            <div className="space-y-5 lg:col-span-6 lg:col-start-7 lg:pt-12">
+              {p.overview.paragraphs.map((t, i) => (
+                <p key={i} className={i === 0 ? "text-lead text-ink" : "text-body text-muted"}>
+                  {t}
+                </p>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {/* Who it is for, and what participants gain */}
       <section aria-label="Who it is for and what participants gain" className="py-section">
         <div className="wrap grid gap-14 lg:grid-cols-2 lg:gap-20">
@@ -89,17 +112,32 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
             </h2>
             <ul className="mt-9 border-t border-rule">
               {p.audiences.map((a, i) => (
-                <li key={a} className="flex items-baseline gap-5 border-b border-rule py-4">
+                <li key={audienceTitle(a)} className="flex items-baseline gap-5 border-b border-rule py-4">
                   <span className="font-display text-title-s italic text-teal-soft">0{i + 1}</span>
-                  <span className="font-sans text-body font-medium text-ink">{a}</span>
+                  {typeof a === "string" ? (
+                    <span className="font-sans text-body font-medium text-ink">{a}</span>
+                  ) : (
+                    <span>
+                      <span className="block font-sans text-body font-semibold text-ink">{a.title}</span>
+                      <span className="mt-1 block font-sans text-small text-muted">{a.text}</span>
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <Eyebrow>Learning outcomes</Eyebrow>
+            <Eyebrow>{p.outcomesLabel?.eyebrow ?? "Learning outcomes"}</Eyebrow>
             <h2 className="mt-5 font-display text-display-m text-teal">
-              What participants <Accent>take back</Accent>
+              {p.outcomesLabel ? (
+                <>
+                  {p.outcomesLabel.heading[0]} <Accent>{p.outcomesLabel.heading[1]}</Accent>
+                </>
+              ) : (
+                <>
+                  What participants <Accent>take back</Accent>
+                </>
+              )}
             </h2>
             <ul className="mt-9 grid gap-3">
               {p.outcomes.map((o) => (
@@ -109,9 +147,35 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
                 </li>
               ))}
             </ul>
+            {p.outcomesNote ? <p className="mt-6 border-l-2 border-sand pl-5 font-sans text-body text-muted">{p.outcomesNote}</p> : null}
           </div>
         </div>
       </section>
+
+      {p.benefits ? (
+        <section aria-labelledby="benefits-heading" className="bg-stone py-section">
+          <div className="wrap">
+            <div className="grid gap-6 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <Eyebrow>Key benefits</Eyebrow>
+                <h2 id="benefits-heading" className="mt-5 font-display text-display-m text-teal">
+                  What it builds in <Accent>your team</Accent>
+                </h2>
+              </div>
+              <CircleMotif className="hidden lg:col-span-2 lg:col-start-11 lg:flex lg:justify-end lg:self-end" />
+            </div>
+            <ol className="mt-stack grid gap-px overflow-hidden rounded-card bg-rule sm:grid-cols-2 lg:grid-cols-3">
+              {p.benefits.map((b, i) => (
+                <li key={b.title} className="bg-stone p-7 lg:p-9">
+                  <span className="font-display text-title-l italic leading-none text-teal-soft">0{i + 1}</span>
+                  <h3 className="mt-5 font-display text-title-m text-teal">{b.title}</h3>
+                  <p className="mt-2 font-sans text-small text-muted">{b.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      ) : null}
 
       {/* Methodology: the same four steps behind every IKIGAI programme */}
       <section aria-labelledby="method-heading" className="bg-teal py-section text-white" data-band="teal">
@@ -137,9 +201,67 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
         </div>
       </section>
 
+      {p.stories?.map((st, i) => (
+        <section key={st.eyebrow} aria-labelledby={`story-${i}`} className="pt-section">
+          <div className={`wrap grid gap-8 lg:grid-cols-12 lg:gap-14 ${i > 0 ? "border-t border-rule pt-section" : ""}`}>
+            <div className="lg:col-span-6">
+              <Eyebrow>{st.eyebrow}</Eyebrow>
+              <h2 id={`story-${i}`} className="mt-5 font-display text-display-m text-teal">
+                {st.heading[0]} <Accent>{st.heading[1]}</Accent>
+              </h2>
+            </div>
+            <div className="space-y-5 lg:col-span-5 lg:col-start-8 lg:pt-12">
+              {st.paragraphs.map((t, j) => (
+                <p key={j} className="text-body text-muted">
+                  {t}
+                </p>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
+
       <div className="pt-section">
         <PageGallery heading={<>In the <Accent>session</Accent></>} photos={p.hero ? [p.hero, ...p.gallery].slice(0, 5) : p.gallery} needed={p.photoNeeded} />
       </div>
+
+      {p.venues ? (
+        <section aria-labelledby="venue-heading" className="pb-section">
+          <div className="wrap">
+            <div className="border-t border-rule pt-10">
+              <Eyebrow>Where it happens</Eyebrow>
+              <h2 id="venue-heading" className="mt-5 font-display text-display-m text-teal">
+                At our space, or <Accent>at yours</Accent>
+              </h2>
+            </div>
+            <ul className="mt-stack grid gap-grid md:grid-cols-2">
+              {p.venues.map((v, i) => (
+                <li key={v.title} className={`rounded-card p-7 lg:p-9 ${i === 0 ? "bg-teal text-white" : "bg-mist"}`} data-band={i === 0 ? "teal" : undefined}>
+                  <h3 className={`font-display text-title-m ${i === 0 ? "text-white" : "text-teal"}`}>{v.title}</h3>
+                  {i === 0 ? (
+                    <address className="mt-2 font-sans text-body not-italic text-on-teal">{v.text}</address>
+                  ) : (
+                    <p className="mt-2 font-sans text-body text-muted">{v.text}</p>
+                  )}
+                </li>
+              ))}
+            </ul>
+            {p.requirements ? (
+              <div className="mt-10 grid gap-6 lg:grid-cols-12">
+                <h3 className="font-display text-title-m text-teal lg:col-span-4">If we come to you</h3>
+                <ul className="border-t border-rule lg:col-span-8">
+                  {p.requirements.map((r) => (
+                    <li key={r} className="flex items-start gap-4 border-b border-rule py-4">
+                      <Check className="mt-0.5 shrink-0 text-teal" />
+                      <span className="font-sans text-body text-ink">{r}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
 
       <PageFaq heading={<>{p.shortTitle}: <Accent>questions</Accent></>} intro="Answers to what groups usually ask before they enquire." items={p.faqs} />
 

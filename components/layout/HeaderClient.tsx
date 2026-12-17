@@ -160,9 +160,8 @@ export function HeaderClient({ menu }: { menu: MenuCategory[] }) {
                       {c.title}
                     </Link>
                   ) : (
-                    <Link href={`/programmes#${c.id}`} className="font-sans text-small font-semibold text-teal hover:underline">
-                      {c.title}
-                    </Link>
+                    // A label, not a link: every link in the menu opens a landing page.
+                    <span className="font-sans text-small font-semibold text-teal">{c.title}</span>
                   )}
                 </p>
                 {c.programmes.length > 0 ? (

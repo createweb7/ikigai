@@ -2,6 +2,7 @@ import { EnquirySection } from "@/components/enquiry/EnquirySection";
 import {
   Audiences,
   CampsFeature,
+  ElevenProgrammes,
   Clients,
   FounderTeaser,
   Hero,
@@ -32,6 +33,7 @@ export default function Home() {
       <Hero />
       <Proof />
       <Intro />
+      <ElevenProgrammes />
       <Highlights />
       <Audiences />
       <ProgrammeAreas />

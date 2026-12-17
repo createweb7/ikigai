@@ -9,6 +9,11 @@ export const site = {
   summary:
     "Experiential learning and life skills through theatre, games, outbound camps and practical training. Chennai, India.",
   email: "suresh260377@gmail.com",
+  // From the client's detailed programme pages (Theatre-Based Learning, Cash Flow Game), 18 Dec 2026.
+  trainingSpace: {
+    name: "IKIGAI training space",
+    address: "37A, Old No. 31/1, Puliyur 2nd Main Road, Off Puliyur 1st Lane, Trustpuram, Kodambakkam, Chennai – 600 024",
+  },
   phoneDisplay: "+91 95000 16622",
   phoneHref: "tel:+919500016622",
   // TODO(confirm): the brief asks for "the verified official number" for WhatsApp. This is the

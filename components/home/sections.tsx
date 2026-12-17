@@ -8,7 +8,7 @@ import { categories } from "@/content/categories";
 import { faqCopy, faqTopics } from "@/content/faq";
 import { founder } from "@/content/founder";
 import { clients, hero, highlights, intro, proof } from "@/content/home";
-import { programmesIn } from "@/content/programmes";
+import { programmes, programmesIn } from "@/content/programmes";
 import type { Photo } from "@/content/types";
 import { withRupee } from "@/lib/rupee";
 import { audiences } from "@/content/audiences";
@@ -147,12 +147,66 @@ export function Intro() {
   );
 }
 
+/* ---------------- The 11 programmes ---------------- */
+
+/** Every programme page in one numbered list, so the 11 are visible without opening the menu. */
+export function ElevenProgrammes() {
+  return (
+    <section aria-labelledby="eleven-heading" className="bg-teal py-section text-white" data-band="teal">
+      <div className="wrap">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHeading
+            id="eleven-heading"
+            tone="light"
+            eyebrow="Our programmes"
+            heading={<>Eleven programmes, <Accent tone="light">each with its own page</Accent></>}
+            intro="From theatre and outbound camps to games about money and negotiation. Choose one to see who it is for, what participants gain and how to plan it."
+          />
+          <ButtonLink href="/programmes" variant="ghostLight" arrow>
+            See them by area
+          </ButtonLink>
+        </div>
+        <ol className="mt-stack grid border-t border-rule-dark lg:grid-cols-2 lg:gap-x-14">
+          {programmes.map((p) => (
+            <li key={p.slug} className="group relative border-b border-rule-dark">
+              <div className="flex items-center gap-5 py-5 lg:py-6">
+                <span className="w-9 shrink-0 font-display text-title-m italic leading-none text-sand">{p.number}</span>
+                {/* Thumbnail only: the title beside it names the programme, so the alt is empty. */}
+                <span className="relative hidden size-16 shrink-0 overflow-hidden rounded-full bg-teal-soft sm:block">
+                  {p.hero ? (
+                    <Image src={p.hero.src} alt="" fill sizes="64px" quality={60} className="object-cover" style={{ objectPosition: p.hero.position }} />
+                  ) : (
+                    <span className="grid size-full place-items-center bg-sand-soft">
+                      <CircleMotif size={1.1} />
+                    </span>
+                  )}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-display text-title-s text-white">
+                    <Link href={`/programmes/${p.slug}`} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
+                      {p.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-1 font-sans text-small text-on-teal">{p.descriptor}</p>
+                </div>
+                <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full ring-1 ring-inset ring-rule-dark transition-colors group-hover:bg-sand group-hover:text-teal group-hover:ring-sand">
+                  <ArrowRight />
+                </span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
 /* ---------------- Five featured highlights ---------------- */
 
 export function Highlights() {
   const [first, ...rest] = highlights;
   return (
-    <section aria-labelledby="highlights-heading" className="pb-section">
+    <section aria-labelledby="highlights-heading" className="py-section">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading id="highlights-heading" eyebrow="Featured" heading={<>Five ways <Accent>in</Accent></>} intro="Start with what your group needs. Each highlight leads to a programme in our nine areas." />

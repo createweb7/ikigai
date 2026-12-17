@@ -42,6 +42,23 @@ photos, and stripped of metadata. They are 720p to 1080p, so they are used at mo
 **Not used:** the AI clip-art for the nine categories in `for maha images`, and the banners in
 `for maha images` that duplicate the AI banners in `images/`.
 
+## Added 18 Dec 2026 (from `~/Downloads/files`)
+
+Same processing as above (auto-rotate, max 3000 px, grade, metadata stripped, q84).
+
+| File | Original | Used on |
+|---|---|---|
+| `cash-flow-game-table.jpg`, `-facilitator`, `-mixed-group`, `-board-play` | `2 cash flow event images/` WhatsApp photos of 25 Oct and 3 Dec 2026 (1600 px) | Cash Flow page hero and gallery. The home hero slide keeps the larger 2400 px banner crop. |
+| `corporate-table-activity.jpg`, `corporate-boardroom-wide.jpg`, `corporate-floor-session.jpg` | `1 corporate training videos and photos/` | Emotional Intelligence and Workplace Behaviour galleries |
+| `college-talk-podium.jpg`, `college-hall-students.jpg` | `5 college visits/kanika parameshwari college/` (Suresh at the podium; the hall) | On-campus training gallery |
+| `gsa-team-group.jpg` | `6 GSA training/WhatsApp Image 2025-05-06 at 8.06.16 PM.jpeg` | GSA gallery |
+| `outbound-group-hill.jpg`, `outbound-rope-waterfall.jpg`, `outbound-kayak-group.jpg` | `7 camp/` | Corporate and business-group outbound galleries (stand-ins: the group is not identified) |
+
+**Not used:** `Theatre-Based Learning Ensemble.png`, `Theatre-Based Learning Workshop.png` and the
+Cash Flow flyer (`WhatsApp Image 2026-12-15 at 3.07.18 PM.jpeg`): AI-generated imagery. The text of
+those flyers matches the two .docx pages, which the site uses. The Aari camp-site photos and the
+school-camp photos are not used yet (the school ones duplicate `camp-group-campus.jpg`).
+
 ## Brand files (`assets/brand/`)
 
 | File | Source | Use |
@@ -57,7 +74,6 @@ photos, and stripped of metadata. They are 720p to 1080p, so they are used at mo
 - **Negotiation Game:** no photo at all. The page uses a labelled placeholder.
 - **Corporate outbound** and **business groups (BNI, Rotary):** the pages use related
   outdoor photos as stand-ins.
-- **Cash Flow Game:** the original phone photo would be sharper than the crop from the banner.
 - **Kodaikanal and Bengaluru:** no photos (they are proposed locations).
 - **Photo consent:** several photos show identifiable students and school children. IKIGAI
   should confirm it has consent to publish them.
